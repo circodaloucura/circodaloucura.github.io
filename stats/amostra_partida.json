@@ -1,0 +1,468 @@
+{
+ "players": [
+  {
+   "account_id": 90329612,
+   "player_slot": 0,
+   "team_number": 0,
+   "team_slot": 0,
+   "hero_id": 72,
+   "hero_variant": 0,
+   "item_0": 12326,
+   "item_1": 12305,
+   "item_2": 135,
+   "item_3": 235,
+   "item_4": 23,
+   "item_5": 0,
+   "backpack_0": 0,
+   "backpack_1": 0,
+   "backpack_2": 0,
+   "item_neutral": 12422,
+   "item_neutral2": 0,
+   "kills": 0,
+   "deaths": 13,
+   "assists": 0,
+   "leaver_status": 0,
+   "last_hits": 609,
+   "denies": 0,
+   "gold_per_min": 728,
+   "xp_per_min": 803,
+   "level": 24,
+   "net_worth": 22477,
+   "aghanims_scepter": 0,
+   "aghanims_shard": 0,
+   "moonshard": 0,
+   "hero_damage": 3768,
+   "tower_damage": 0,
+   "hero_healing": 2601,
+   "gold": 577,
+   "gold_spent": 30741,
+   "scaled_hero_damage": 2297,
+   "scaled_tower_damage": 0,
+   "scaled_hero_healing": 1066,
+   "ability_upgrades": [
+    {
+     "ability": 12145,
+     "time": 163,
+     "level": 1
+    },
+    {
+     "ability": 5363,
+     "time": 201,
+     "level": 2
+    },
+    {
+     "ability": 12145,
+     "time": 232,
+     "level": 3
+    },
+    {
+     "ability": 5363,
+     "time": 357,
+     "level": 4
+    },
+    {
+     "ability": 12145,
+     "time": 437,
+     "level": 5
+    },
+    {
+     "ability": 5364,
+     "time": 559,
+     "level": 6
+    },
+    {
+     "ability": 12145,
+     "time": 680,
+     "level": 7
+    },
+    {
+     "ability": 13162,
+     "time": 728,
+     "level": 8
+    },
+    {
+     "ability": 5363,
+     "time": 968,
+     "level": 9
+    },
+    {
+     "ability": 13162,
+     "time": 1017,
+     "level": 10
+    },
+    {
+     "ability": 13162,
+     "time": 1356,
+     "level": 11
+    },
+    {
+     "ability": 5364,
+     "time": 1431,
+     "level": 12
+    },
+    {
+     "ability": 5363,
+     "time": 1528,
+     "level": 13
+    },
+    {
+     "ability": 13162,
+     "time": 1558,
+     "level": 14
+    },
+    {
+     "ability": 5364,
+     "time": 2195,
+     "level": 15
+    }
+   ],
+   "custom_game": {
+    "team": 2,
+    "winner": false
+   }
+  },
+  {
+   "account_id": 228256030,
+   "player_slot": 1,
+   "team_number": 0,
+   "team_slot": 1,
+   "hero_id": 126,
+   "hero_variant": 0,
+   "item_0": 63,
+   "item_1": 12761,
+   "item_2": 12303,
+   "item_3": 235,
+   "item_4": 12307,
+   "item_5": 1849,
+   "backpack_0": 0,
+   "backpack_1": 0,
+   "backpack_2": 0,
+   "item_neutral": 12422,
+   "item_neutral2": 0,
+   "kills": 0,
+   "deaths": 10,
+   "assists": 0,
+   "leaver_status": 0,
+   "last_hits": 1346,
+   "denies": 0,
+   "gold_per_min": 741,
+   "xp_per_min": 803,
+   "level": 24,
+   "net_worth": 19883,
+   "aghanims_scepter": 0,
+   "aghanims_shard": 1,
+   "moonshard": 0,
+   "hero_damage": 6157,
+   "tower_damage": 0,
+   "hero_healing": 6124,
+   "gold": 108,
+   "gold_spent": 32192,
+   "scaled_hero_damage": 3855,
+   "scaled_tower_damage": 0,
+   "scaled_hero_healing": 2149,
+   "ability_upgrades": [
+    {
+     "ability": 7705,
+     "time": 152,
+     "level": 1
+    },
+    {
+     "ability": 12115,
+     "time": 201,
+     "level": 2
+    },
+    {
+     "ability": 12115,
+     "time": 233,
+     "level": 3
+    },
+    {
+     "ability": 6470,
+     "time": 360,
+     "level": 4
+    },
+    {
+     "ability": 12115,
+     "time": 430,
+     "level": 5
+    },
+    {
+     "ability": 6470,
+     "time": 560,
+     "level": 6
+    },
+    {
+     "ability": 7705,
+     "time": 680,
+     "level": 7
+    },
+    {
+     "ability": 12115,
+     "time": 717,
+     "level": 8
+    },
+    {
+     "ability": 12116,
+     "time": 968,
+     "level": 9
+    },
+    {
+     "ability": 6470,
+     "time": 1017,
+     "level": 10
+    },
+    {
+     "ability": 6470,
+     "time": 1356,
+     "level": 11
+    },
+    {
+     "ability": 12116,
+     "time": 1433,
+     "level": 12
+    },
+    {
+     "ability": 7705,
+     "time": 1527,
+     "level": 13
+    },
+    {
+     "ability": 12116,
+     "time": 1566,
+     "level": 14
+    },
+    {
+     "ability": 12116,
+     "time": 2196,
+     "level": 15
+    }
+   ],
+   "custom_game": {
+    "team": 2,
+    "winner": false
+   }
+  },
+  {
+   "account_id": 4294967295,
+   "player_slot": 2,
+   "team_number": 0,
+   "team_slot": 2,
+   "hero_id": 35,
+   "hero_variant": 0,
+   "item_0": 29,
+   "item_1": 240,
+   "item_2": 0,
+   "item_3": 0,
+   "item_4": 8,
+   "item_5": 0,
+   "backpack_0": 0,
+   "backpack_1": 0,
+   "backpack_2": 0,
+   "item_neutral": 12422,
+   "item_neutral2": 0,
+   "kills": 0,
+   "deaths": 15,
+   "assists": 0,
+   "leaver_status": 3,
+   "last_hits": 525,
+   "denies": 0,
+   "gold_per_min": 703,
+   "xp_per_min": 803,
+   "level": 24,
+   "net_worth": 25667,
+   "aghanims_scepter": 0,
+   "aghanims_shard": 0,
+   "moonshard": 0,
+   "hero_damage": 3144,
+   "tower_damage": 0,
+   "hero_healing": 239,
+   "gold": 20317,
+   "gold_spent": 12317,
+   "scaled_hero_damage": 1601,
+   "scaled_tower_damage": 0,
+   "scaled_hero_healing": 87,
+   "ability_upgrades": [
+    {
+     "ability": 5154,
+     "time": 159,
+     "level": 1
+    },
+    {
+     "ability": 13073,
+     "time": 201,
+     "level": 2
+    },
+    {
+     "ability": 5154,
+     "time": 232,
+     "level": 3
+    },
+    {
+     "ability": 12019,
+     "time": 356,
+     "level": 4
+    },
+    {
+     "ability": 5154,
+     "time": 430,
+     "level": 5
+    },
+    {
+     "ability": 12020,
+     "time": 560,
+     "level": 6
+    },
+    {
+     "ability": 13073,
+     "time": 680,
+     "level": 7
+    }
+   ],
+   "custom_game": {
+    "team": 2,
+    "winner": false
+   }
+  },
+  {
+   "account_id": 4294967295,
+   "player_slot": 3,
+   "team_number": 0,
+   "team_slot": 3,
+   "hero_id": 71,
+   "hero_variant": 0,
+   "item_0": 254,
+   "item_1": 50,
+   "item_2": 610,
+   "item_3": 57,
+   "item_4": 13244,
+   "item_5": 108,
+   "backpack_0": 0,
+   "backpack_1": 0,
+   "backpack_2": 0,
+   "item_neutral": 12422,
+   "item_neutral2": 0,
+   "kills": 0,
+   "deaths": 9,
+   "assists": 0,
+   "leaver_status": 0,
+   "last_hits": 1079,
+   "denies": 0,
+   "gold_per_min": 728,
+   "xp_per_min": 803,
+   "level": 24,
+   "net_worth": 23922,
+   "aghanims_scepter": 0,
+   "aghanims_shard": 1,
+   "moonshard": 0,
+   "hero_damage": 3564,
+   "tower_damage": 0,
+   "hero_healing": 6810,
+   "gold": 222,
+   "gold_spent": 29521,
+   "scaled_hero_damage": 2572,
+   "scaled_tower_damage": 0,
+   "scaled_hero_healing": 3756,
+   "ability_upgrades": [
+    {
+     "ability": 13170,
+     "time": 161,
+     "level": 1
+    },
+    {
+     "ability": 13169,
+     "time": 201,
+     "level": 2
+    },
+    {
+     "ability": 13169,
+     "time": 232,
+     "level": 3
+    },
+    {
+     "ability": 7301,
+     "time": 357,
+     "level": 4
+    },
+    {
+     "ability": 13169,
+     "time": 431,
+     "level": 5
+    },
+    {
+     "ability": 13168,
+     "time": 559,
+     "level": 6
+    },
+    {
+     "ability": 13169,
+     "time": 680,
+     "level": 7
+    },
+    {
+     "ability": 7301,
+     "time": 716,
+     "level": 8
+    },
+    {
+     "ability": 13170,
+     "time": 968,
+     "level": 9
+    },
+    {
+     "ability": 7301,
+     "time": 1017,
+     "level": 10
+    },
+    {
+     "ability": 13170,
+     "time": 1361,
+     "level": 11
+    },
+    {
+     "ability": 13168,
+     "time": 1437,
+     "level": 12
+    },
+    {
+     "ability": 13170,
+     "time": 1530,
+     "level": 13
+    },
+    {
+     "ability": 7301,
+     "time": 1562,
+     "level": 14
+    },
+    {
+     "ability": 13168,
+     "time": 2198,
+     "level": 15
+    }
+   ],
+   "custom_game": {
+    "team": 2,
+    "winner": false
+   }
+  }
+ ],
+ "radiant_win": false,
+ "duration": 2663,
+ "pre_game_duration": 0,
+ "start_time": 1797003173,
+ "match_id": 9135283401,
+ "match_seq_num": 7669745864,
+ "tower_status_radiant": 0,
+ "tower_status_dire": 0,
+ "barracks_status_radiant": 0,
+ "barracks_status_dire": 0,
+ "cluster": 190,
+ "first_blood_time": 1738,
+ "lobby_type": 12,
+ "human_players": 4,
+ "leagueid": 0,
+ "game_mode": 19,
+ "flags": 1,
+ "engine": 1,
+ "radiant_score": 0,
+ "dire_score": 44
+}
