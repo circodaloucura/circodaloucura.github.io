@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://emitryruckert.github.io/circo-da-loucura-dota2/sitemap.xml
