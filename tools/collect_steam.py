@@ -67,9 +67,10 @@ def process(st, m):
         hero = HEROES.get(str(p.get("hero_id")))
         if not hero:
             continue
-        win = int((p.get("player_slot", 0) < 128) == rw)
+        cg = p.get("custom_game") or {}
+        win = int(bool(cg["winner"])) if "winner" in cg else int((p.get("player_slot", 0) < 128) == rw)
         its = set()
-        for k in ("item_0", "item_1", "item_2", "item_3", "item_4", "item_5", "backpack_0", "backpack_1", "backpack_2", "item_neutral"):
+        for k in ("item_0", "item_1", "item_2", "item_3", "item_4", "item_5", "backpack_0", "backpack_1", "backpack_2", "item_neutral", "item_neutral2"):
             name = ITEMS.get(str(p.get(k, 0)))
             if name:
                 its.add(name)
