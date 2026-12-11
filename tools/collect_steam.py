@@ -83,6 +83,7 @@ def main():
         print("STEAM_API_KEY ausente: coletor não rodou.")
         return
     budget = float(sys.argv[1]) if len(sys.argv) > 1 else 45
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
     end = time.time() + budget * 60
     st = load_state()
     if not st["seq"]:
