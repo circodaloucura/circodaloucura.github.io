@@ -155,7 +155,7 @@ button{font:inherit;color:inherit}
 </style>
 
 <style>
-#cat{padding:12vh max(5vw,16px);background:linear-gradient(var(--bg),#100a0b)}
+#cat{padding:12vh max(5vw,16px) 4vh;background:linear-gradient(var(--bg),#100a0b)}
 #cat .in{max-width:1240px;margin:0 auto}
 #cat h2{font-size:clamp(40px,6vw,80px);color:var(--gold)}
 #cat p{color:var(--mut);max-width:65ch}
@@ -177,7 +177,81 @@ footer a{color:var(--gold)}
  <div class="fbar" id="fbar"><button data-f="all" aria-pressed="true" data-t="fAll">Todos</button><button data-f="antique" aria-pressed="false" data-t="fAnt">Antiguidades</button><button data-f="normal" aria-pressed="false" data-t="fNorm">Itens comuns</button><button data-f="special" aria-pressed="false" data-t="fSpec">Especiais</button><input id="cq" type="search" placeholder="Buscar item…" aria-label="Buscar item" data-tp="searchItem"></div>
  <div class="cgrid" id="cgrid"><p>Carregando…</p></div>
 </div></section>
-<footer data-t="footer">Dados do jogo extraídos do <a href="https://midwaywiki.com/pt/heroes">MidwayWiki</a> (arquivos do evento Dark Carnival, Ato 2). Artes e ícones dos heróis e itens: Valve. Cenários de fundo gerados com GPT Image. Página feita para consulta; valores podem mudar com atualizações do evento.</footer>
+<style>
+#sug{position:relative;padding:4vh max(5vw,16px) 6vh;background:var(--bg)}
+#sug .in{max-width:760px;margin:0 auto;background:#140d0e;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px;padding:clamp(20px,3.5vw,34px)}
+#sug h2{font-size:clamp(32px,4.5vw,52px);color:var(--gold)}
+#sug p.lead{color:var(--mut);margin:10px 0 22px}
+.sf{display:grid;gap:14px}
+.sf label{display:grid;gap:6px;font:700 16px "Barlow Condensed";letter-spacing:.02em}
+.sf input,.sf textarea{font:16px Barlow;color:var(--ink);background:#0f0a0a;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.sf textarea{min-height:140px;resize:vertical}
+.sf input:focus,.sf textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,179,48,.2)}
+.kind{display:flex;flex-wrap:wrap;gap:8px}
+.kind button{border:1px solid var(--line);background:#0f0a0a;border-radius:999px;min-height:44px;padding:0 16px;font:700 16px "Barlow Condensed";cursor:pointer}
+.kind button[aria-pressed=true]{background:var(--gold);color:#120a0a;border-color:var(--gold)}
+.sact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.sact a,.sact button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font:800 17px "Barlow Condensed";cursor:pointer;text-decoration:none}
+.sact button.pri{background:var(--gold);color:#140a0a;border:0}
+.sact button.pri:disabled{opacity:.5;cursor:wait}
+.sok.err{color:#ff8a7a}
+.snote{font-size:13px;color:var(--mut)}
+.sok{color:#7ee07a;font-size:14px;min-height:1.2em}
+</style>
+<div class="bls" id="bls" aria-hidden="true"></div>
+<section id="sug" aria-labelledby="sugh"><div class="in">
+<h2 class="disp" id="sugh" data-t="sugT">Caixa de sugestões</h2>
+<p class="lead" data-t="sugL">Viu um valor errado, tem uma ideia de melhoria ou quer ajudar no projeto? Escreva aqui. Sua mensagem vai direto para o responsável pelo site.</p>
+<form class="sf" id="sform" novalidate>
+<div><div style="font:700 16px 'Barlow Condensed';margin-bottom:6px" data-t="sugK">Tipo</div><div class="kind" id="skind"><button type="button" data-k="idea" aria-pressed="true" data-t="kIdea">Sugestão de melhoria</button><button type="button" data-k="bug" aria-pressed="false" data-t="kBug">Encontrei um erro</button><button type="button" data-k="help" aria-pressed="false" data-t="kHelp">Quero ajudar</button></div></div>
+<label><span data-t="sugTitle">Título</span><input id="stitle" maxlength="120" data-tp="sugTitleP" placeholder="Ex.: o valor da Balista está diferente no jogo"></label>
+<label><span data-t="sugMsg">Mensagem</span><textarea id="smsg" maxlength="4000" data-tp="sugMsgP" placeholder="Conte com detalhes. Se for um erro, diga o herói ou item e o que aparece no jogo."></textarea></label>
+<label><span data-t="sugName">Seu nome ou contato (opcional)</span><input id="sname" maxlength="80" data-tp="sugNameP" placeholder="Nick, Discord ou e-mail, se quiser resposta"></label>
+<input type="text" name="_honey" id="shoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div class="sact"><button type="submit" id="ssend" class="pri" data-t="sugSend">Enviar sugestão</button></div>
+<p class="sok" id="sok" aria-live="polite"></p>
+<p class="snote" data-t="sugNote">Não precisa de cadastro. Se quiser resposta, deixe um contato no campo opcional.</p>
+</form>
+</div></section>
+<style>
+#fin{position:relative;height:150vh;background:radial-gradient(ellipse at 50% 45%,rgba(8,5,5,.35),rgba(8,5,5,.9) 75%),linear-gradient(var(--bg),rgba(8,5,5,.55) 20%,rgba(8,5,5,.55)),url(bg/main.webp) center/cover fixed}
+#fin .stage{position:sticky;z-index:2;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding:16px 16px 190px}
+#fin .bgimg{position:absolute;inset:-5%;background:url(bg/main.webp) center/cover;filter:brightness(.45) saturate(1.1);will-change:transform}
+#fin .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(8,5,5,.2),rgba(8,5,5,.85) 75%),linear-gradient(var(--bg),transparent 25%)}
+#bls{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+#bls.on{opacity:1}
+#sug .in{position:relative;z-index:2}
+#bls .bl{position:absolute;bottom:-28vh;width:var(--w);will-change:transform;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+#bls .bl.front{z-index:3;filter:blur(1.5px) drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+#bls .bl svg{display:block;width:100%;animation:sway var(--d) ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(calc(var(--r) * -1))}to{transform:rotate(var(--r))}}
+#fin .card{position:relative;z-index:2;width:min(760px,100%);background:rgba(16,10,11,.9);backdrop-filter:blur(10px);border:1px solid rgba(242,179,48,.45);border-top:3px solid var(--gold);border-radius:22px;padding:clamp(20px,3.5vw,36px);box-shadow:0 30px 90px rgba(0,0,0,.7);opacity:0;transform:translateY(40px) scale(.97);will-change:transform,opacity}
+#fin h2{font-size:clamp(38px,5.5vw,64px);color:var(--gold);text-align:center;margin-bottom:6px}
+#fin .sub{text-align:center;color:var(--mut);margin:0 0 22px}
+.cred{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cred a{display:block;text-decoration:none;color:var(--ink);background:#0f0a0a;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .2s,transform .2s}
+.cred a:hover,.cred a:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.cred small{display:block;font:700 13px "Barlow Condensed";letter-spacing:.04em;color:var(--gold)}
+.cred b{display:block;font:700 19px/1.2 "Barlow Condensed"}
+.cred span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.cred span.u{color:#c9a86a;overflow-wrap:anywhere}
+#fin .disc{margin:18px 0 0;font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:640px){.cred{grid-template-columns:1fr}#fin{height:auto}#fin .stage{position:relative;height:auto;min-height:100vh}}
+</style>
+<section id="fin" aria-labelledby="finh"><div class="stage">
+<div class="card" id="fincard">
+<h2 class="disp" id="finh" data-t="credT">Créditos</h2>
+<p class="sub" data-t="credS">Quem tornou este circo possível</p>
+<div class="cred">
+<a href="https://midwaywiki.com/pt/heroes" target="_blank" rel="noopener"><small data-t="c1k">Dados do jogo</small><b>MidwayWiki</b><span data-t="c1d">Heróis, habilidades, itens, Lembranças e Aprimoramentos, extraídos dos arquivos do evento</span><span class="u">midwaywiki.com</span></a>
+<a href="https://www.dota2.com" target="_blank" rel="noopener"><small data-t="c2k">Jogo, artes e ícones</small><b>Valve Corporation</b><span data-t="c2d">Dota 2, renders animados dos heróis e ícones de itens e habilidades</span><span class="u">dota2.com</span></a>
+<a href="https://openai.com/index/image-generation-api/" target="_blank" rel="noopener"><small data-t="c3k">Cenários de fundo</small><b>GPT Image (OpenAI)</b><span data-t="c3d">As tendas da abertura e de cada atributo foram geradas por IA</span><span class="u">openai.com</span></a>
+<a href="https://fonts.google.com/specimen/Rye" target="_blank" rel="noopener"><small data-t="c4k">Tipografia</small><b>Rye e Barlow</b><span data-t="c4d">Fontes livres do Google Fonts</span><span class="u">fonts.google.com</span></a>
+<a href="https://github.com/circodaloucura/circodaloucura.github.io" target="_blank" rel="noopener"><small data-t="c5k">Código aberto</small><b>GitHub: circodaloucura</b><span data-t="c5d">Encontrou um erro? Abra uma issue ou contribua</span><span class="u">github.com/circodaloucura</span></a>
+<a href="https://claude.ai" target="_blank" rel="noopener"><small data-t="c6k">Desenvolvimento</small><b>Claude (Anthropic)</b><span data-t="c6d">Página construída com a ajuda do Claude</span><span class="u">claude.ai</span></a>
+</div>
+<p class="disc" data-t="credD">Projeto de fã, sem fins comerciais e sem ligação com a Valve. Dota 2 é marca registrada da Valve Corporation. Os valores podem mudar com atualizações do evento.</p>
+</div></div></section>
 
 <style>
 .fab{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;width:min(420px,calc(100vw - 24px));align-items:center;gap:10px;background:rgba(14,9,9,.88);backdrop-filter:blur(12px);border:1px solid rgba(242,179,48,.45);border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:calc(100vw - 24px)}
@@ -252,6 +326,7 @@ footer a{color:var(--gold)}
 .mode{position:fixed;right:14px;bottom:18px;z-index:31;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(14,9,9,.88);cursor:pointer;font-size:18px}
 @media(max-width:700px){.mode{bottom:auto;top:12px}}
 </style>
+
 <div class="prog" id="prog"></div>
 <style>
 .tip{position:fixed;z-index:60;left:0;top:0;width:min(360px,calc(100vw - 24px));background:rgba(20,13,14,.97);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .12s,transform .12s;font-size:14px;line-height:1.5}
@@ -293,19 +368,19 @@ pt:{title:'Circo<br>da Loucura',open:'O picadeiro está aberto',introP:'Os 31 he
  hp:'Vida',mana:'Mana',armor:'Armadura',dmg:'Dano',ms:'Vel. mov.',range:'Alcance',melee:'Corpo a corpo',strS:'Força',agiS:'Agi.',intS:'Int.',loading:'Carregando ficha…',
  tBuild:'O que constrói',tAb:'Habilidades',tLm:'Lembranças e Aprimoramentos',changed:'Alterada no evento',innate:'Inata',cd:'Recarga',dmgT:'Dano',MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro',talents:'Talentos',
  antH:'Antiguidades',inPool:'no pool',gold:'de ouro',recipe:'receita',Recipe:'Receita',shop:'Itens da loja',cheap:'do mais barato ao mais caro',souH:'Lembranças',core:'principais',flex:'flexíveis',coreOne:'Principal',flexOne:'Flexível',augPoss:n=>n>1?n+' aprimoramentos possíveis':'1 aprimoramento possível',augH:'Aprimoramentos',augSub:'possíveis, valor por raridade',t1:'Comum',t2:'Incomum',t3:'Rara',t4:'Lendária',penalty:'penalidade',Ability:'Habilidade',
- antique:'Antiguidade',normal:'Item comum',special:'Especial',alsoWith:'Também pode ser montado com:',or:'ou',buildsInto:'Entra em',canHave:'heróis podem ter',none:'Nenhum',nothing:'Nada encontrado.',antOne:'antiguidade',search:'Buscar herói',noEffect:'Este item só concede atributos, sem efeito ativo ou passivo.',fail:'Não foi possível carregar os dados.',doc:'Circo da Loucura: heróis e builds do Midway of Madness (Dota 2)'},
+ antique:'Antiguidade',normal:'Item comum',special:'Especial',alsoWith:'Também pode ser montado com:',or:'ou',buildsInto:'Entra em',canHave:'heróis podem ter',none:'Nenhum',nothing:'Nada encontrado.',antOne:'antiguidade',search:'Buscar herói',noEffect:'Este item só concede atributos, sem efeito ativo ou passivo.',fail:'Não foi possível carregar os dados.',doc:'Circo da Loucura: heróis e builds do Midway of Madness (Dota 2)',sugT:'Caixa de sugestões',sugL:'Viu um valor errado, tem uma ideia de melhoria ou quer ajudar no projeto? Escreva aqui. Sua mensagem vai direto para o responsável pelo site.',sugK:'Tipo',kIdea:'Sugestão de melhoria',kBug:'Encontrei um erro',kHelp:'Quero ajudar',sugTitle:'Título',sugTitleP:'Ex.: o valor da Balista está diferente no jogo',sugMsg:'Mensagem',sugMsgP:'Conte com detalhes. Se for um erro, diga o herói ou item e o que aparece no jogo.',sugName:'Seu nome ou contato (opcional)',sugNameP:'Nick, Discord ou e-mail, se quiser resposta',sugSend:'Enviar sugestão',sugSending:'Enviando…',sugOk:'Sugestão enviada! Obrigado por ajudar o circo.',sugErr:'Não foi possível enviar agora. Tente de novo em alguns minutos.',sugShort:'Escreva pelo menos uma frase na mensagem.',sugNote:'Não precisa de cadastro. Se quiser resposta, deixe um contato no campo opcional.',sugFrom:'Enviado por',sugLang:'Idioma da página',credT:'Créditos',credS:'Quem tornou este circo possível',c1k:'Dados do jogo',c1d:'Heróis, habilidades, itens, Lembranças e Aprimoramentos, extraídos dos arquivos do evento',c2k:'Jogo, artes e ícones',c2d:'Dota 2, renders animados dos heróis e ícones de itens e habilidades',c3k:'Cenários de fundo',c3d:'As tendas da abertura e de cada atributo foram geradas por IA',c4k:'Tipografia',c4d:'Fontes livres do Google Fonts',c5k:'Código aberto',c5d:'Encontrou um erro? Abra uma issue ou contribua',c6k:'Desenvolvimento',c6d:'Página construída com a ajuda do Claude',credD:'Projeto de fã, sem fins comerciais e sem ligação com a Valve. Dota 2 é marca registrada da Valve Corporation. Os valores podem mudar com atualizações do evento.'},
 en:{title:'Midway<br>of Madness',open:'The big top is open',introP:'All 31 heroes of Midway of Madness, grouped by attribute in alphabetical order. For each one: abilities and what changed in the event, the antiques and items they can build, and the Souvenirs and Augments they can roll.',kHeroes:'heroes',kAnt:'antiques',kItems:'items in total',kSou:'Souvenirs',hint:'Scroll to enter',cat:'Full catalog',catP:'Every shop item in the mode: antiques, common and special items. Tap any of them to see the recipe, the effect and which heroes can get it.',fAll:'All',fAnt:'Antiques',fNorm:'Common items',fSpec:'Special',searchItem:'Search item…',footer:'Game data extracted from <a href="https://midwaywiki.com/heroes">MidwayWiki</a> (Dark Carnival Act 2 event files). Hero and item art and icons: Valve. Background scenes generated with GPT Image. Fan project, not affiliated with Valve; values may change with event updates.',pick:'Choose a hero',pickYour:'Choose your hero',close:'Close',searchAll:'Search hero, ability, antique or Souvenir…',
  str:'Strength',agi:'Agility',int:'Intelligence',uni:'Universal',tent_str:'Strength Tent',tent_agi:'Agility Tent',tent_int:'Intelligence Tent',tent_uni:'Universal Tent',heroes:'heroes',starter:'starter',cogs:'cogs',abilities:'abilities',antiques:'antiques',souvenirs:'Souvenirs',augments:'Augments',
  hp:'Health',mana:'Mana',armor:'Armor',dmg:'Damage',ms:'Move speed',range:'Range',melee:'Melee',strS:'Strength',agiS:'Agi.',intS:'Int.',loading:'Loading…',
  tBuild:'What it builds',tAb:'Abilities',tLm:'Souvenirs & Augments',changed:'Changed in event',innate:'Innate',cd:'Cooldown',dmgT:'Damage',MAGICAL:'magical',PHYSICAL:'physical',PURE:'pure',talents:'Talents',
  antH:'Antiques',inPool:'in pool',gold:'gold',recipe:'recipe',Recipe:'Recipe',shop:'Shop items',cheap:'cheapest to most expensive',souH:'Souvenirs',core:'core',flex:'flex',coreOne:'Core',flexOne:'Flex',augPoss:n=>n>1?n+' possible augments':'1 possible augment',augH:'Augments',augSub:'possible, value by rarity',t1:'Common',t2:'Uncommon',t3:'Rare',t4:'Legendary',penalty:'penalty',Ability:'Ability',
- antique:'Antique',normal:'Common item',special:'Special',alsoWith:'Can also be built with:',or:'or',buildsInto:'Builds into',canHave:'heroes can get it',none:'None',nothing:'Nothing found.',antOne:'antique',search:'Search hero',noEffect:'This item only grants stats, with no active or passive effect.',fail:'Could not load the data.',doc:'Midway of Madness: heroes and builds (Dota 2)'},
+ antique:'Antique',normal:'Common item',special:'Special',alsoWith:'Can also be built with:',or:'or',buildsInto:'Builds into',canHave:'heroes can get it',none:'None',nothing:'Nothing found.',antOne:'antique',search:'Search hero',noEffect:'This item only grants stats, with no active or passive effect.',fail:'Could not load the data.',doc:'Midway of Madness: heroes and builds (Dota 2)',sugT:'Suggestion box',sugL:'Spotted a wrong value, have an idea or want to help the project? Write here. Your message goes straight to the site owner.',sugK:'Type',kIdea:'Improvement idea',kBug:'I found a mistake',kHelp:'I want to help',sugTitle:'Title',sugTitleP:'E.g.: Ballista value differs from the game',sugMsg:'Message',sugMsgP:'Give details. If it is a mistake, name the hero or item and what the game shows.',sugName:'Your name or contact (optional)',sugNameP:'Nick, Discord or e-mail, if you want a reply',sugSend:'Send suggestion',sugSending:'Sending…',sugOk:'Suggestion sent! Thanks for helping the circus.',sugErr:'Could not send right now. Please try again in a few minutes.',sugShort:'Write at least one sentence in the message.',sugNote:'No sign-up needed. If you want a reply, leave a contact in the optional field.',sugFrom:'Sent by',sugLang:'Page language',credT:'Credits',credS:'The people and tools behind this circus',c1k:'Game data',c1d:'Heroes, abilities, items, Souvenirs and Augments, extracted from the event files',c2k:'Game, art and icons',c2d:'Dota 2, animated hero renders and item and ability icons',c3k:'Background scenes',c3d:'The opening and attribute tents were generated with AI',c4k:'Typography',c4d:'Free fonts from Google Fonts',c5k:'Open source',c5d:'Found a mistake? Open an issue or contribute',c6k:'Development',c6d:'Page built with help from Claude',credD:'Fan project, non-commercial and not affiliated with Valve. Dota 2 is a registered trademark of Valve Corporation. Values may change with event updates.'},
 es:{title:'Circo<br>de la Locura',open:'La carpa está abierta',introP:'Los 31 héroes de Midway of Madness, agrupados por atributo y en orden alfabético. Para cada uno: las habilidades y lo que cambió en el evento, las antigüedades y los objetos que puede construir, y los Recuerdos y las Mejoras que puede obtener.',kHeroes:'héroes',kAnt:'antigüedades',kItems:'objetos en total',kSou:'Recuerdos',hint:'Desplázate para entrar',cat:'Catálogo completo',catP:'Todos los objetos de la tienda del modo: antigüedades, objetos comunes y especiales. Toca cualquiera para ver la receta, el efecto y qué héroes pueden obtenerlo.',fAll:'Todos',fAnt:'Antigüedades',fNorm:'Objetos comunes',fSpec:'Especiales',searchItem:'Buscar objeto…',footer:'Datos del juego extraídos de <a href="https://midwaywiki.com/es/heroes">MidwayWiki</a> (archivos del evento Dark Carnival, Acto 2). Arte e iconos de héroes y objetos: Valve. Escenarios de fondo generados con GPT Image. Proyecto de fans, sin relación con Valve; los valores pueden cambiar con las actualizaciones del evento.',pick:'Elige un héroe',pickYour:'Elige tu héroe',close:'Cerrar',searchAll:'Buscar héroe, habilidad, antigüedad o Recuerdo…',
  str:'Fuerza',agi:'Agilidad',int:'Inteligencia',uni:'Universal',tent_str:'Carpa de la Fuerza',tent_agi:'Carpa de la Agilidad',tent_int:'Carpa de la Inteligencia',tent_uni:'Carpa Universal',heroes:'héroes',starter:'inicial',cogs:'engranajes',abilities:'habilidades',antiques:'antigüedades',souvenirs:'Recuerdos',augments:'Mejoras',
  hp:'Vida',mana:'Maná',armor:'Armadura',dmg:'Daño',ms:'Vel. mov.',range:'Alcance',melee:'Cuerpo a cuerpo',strS:'Fuerza',agiS:'Agi.',intS:'Int.',loading:'Cargando…',
  tBuild:'Qué construye',tAb:'Habilidades',tLm:'Recuerdos y Mejoras',changed:'Cambiada en el evento',innate:'Innata',cd:'Enfriamiento',dmgT:'Daño',MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro',talents:'Talentos',
  antH:'Antigüedades',inPool:'en el pool',gold:'de oro',recipe:'receta',Recipe:'Receta',shop:'Objetos de la tienda',cheap:'del más barato al más caro',souH:'Recuerdos',core:'principales',flex:'flexibles',coreOne:'Principal',flexOne:'Flexible',augPoss:n=>n>1?n+' mejoras posibles':'1 mejora posible',augH:'Mejoras',augSub:'posibles, valor por rareza',t1:'Común',t2:'Poco común',t3:'Rara',t4:'Legendaria',penalty:'penalización',Ability:'Habilidad',
- antique:'Antigüedad',normal:'Objeto común',special:'Especial',alsoWith:'También se puede construir con:',or:'o',buildsInto:'Se usa en',canHave:'héroes pueden obtenerlo',none:'Ninguno',nothing:'No se encontró nada.',antOne:'antigüedad',search:'Buscar héroe',noEffect:'Este objeto solo otorga atributos, sin efecto activo ni pasivo.',fail:'No se pudieron cargar los datos.',doc:'Circo de la Locura: héroes y builds de Midway of Madness (Dota 2)'}};
+ antique:'Antigüedad',normal:'Objeto común',special:'Especial',alsoWith:'También se puede construir con:',or:'o',buildsInto:'Se usa en',canHave:'héroes pueden obtenerlo',none:'Ninguno',nothing:'No se encontró nada.',antOne:'antigüedad',search:'Buscar héroe',noEffect:'Este objeto solo otorga atributos, sin efecto activo ni pasivo.',fail:'No se pudieron cargar los datos.',doc:'Circo de la Locura: héroes y builds de Midway of Madness (Dota 2)',sugT:'Buzón de sugerencias',sugL:'¿Viste un valor incorrecto, tienes una idea o quieres ayudar con el proyecto? Escribe aquí. Tu mensaje llega directo al responsable del sitio.',sugK:'Tipo',kIdea:'Idea de mejora',kBug:'Encontré un error',kHelp:'Quiero ayudar',sugTitle:'Título',sugTitleP:'Ej.: el valor de la Balista es distinto en el juego',sugMsg:'Mensaje',sugMsgP:'Da detalles. Si es un error, indica el héroe u objeto y lo que muestra el juego.',sugName:'Tu nombre o contacto (opcional)',sugNameP:'Nick, Discord o correo, si quieres respuesta',sugSend:'Enviar sugerencia',sugSending:'Enviando…',sugOk:'¡Sugerencia enviada! Gracias por ayudar al circo.',sugErr:'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',sugShort:'Escribe al menos una frase en el mensaje.',sugNote:'No necesitas registrarte. Si quieres respuesta, deja un contacto en el campo opcional.',sugFrom:'Enviado por',sugLang:'Idioma de la página',credT:'Créditos',credS:'Quienes hicieron posible este circo',c1k:'Datos del juego',c1d:'Héroes, habilidades, objetos, Recuerdos y Mejoras, extraídos de los archivos del evento',c2k:'Juego, arte e iconos',c2d:'Dota 2, renders animados de los héroes e iconos de objetos y habilidades',c3k:'Escenarios de fondo',c3d:'Las carpas de la apertura y de cada atributo se generaron con IA',c4k:'Tipografía',c4d:'Fuentes libres de Google Fonts',c5k:'Código abierto',c5d:'¿Encontraste un error? Abre un issue o contribuye',c6k:'Desarrollo',c6d:'Página construida con ayuda de Claude',credD:'Proyecto de fans, sin fines comerciales y sin relación con Valve. Dota 2 es una marca registrada de Valve Corporation. Los valores pueden cambiar con las actualizaciones del evento.'}};
 let L=(()=>{try{const s=localStorage.getItem('mm-lang');if(s&&I18N[s])return s}catch(e){}const n=(navigator.language||'pt').slice(0,2);return n==='es'?'es':n==='en'?'en':'pt'})();
 const T=(k,...a)=>{const v=I18N[L][k]??I18N.pt[k]??k;return typeof v==='function'?v(...a):v};
 const ATC={str:'var(--str)',agi:'var(--agi)',int:'var(--int)',uni:'var(--uni)'};
@@ -326,9 +401,19 @@ const iic=(id,w)=>ic(IT[id]?.ic,w||48,(w||48)*64/88);
 
 const CACHE={};
 function applyStatic(){document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[L];document.title=T('doc');document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
-function load(l,keep){L=l;try{localStorage.setItem('mm-lang',l)}catch(e){}applyStatic();const done=d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;const back=keep&&curId;build();if(back){curId=null;const el=document.getElementById('h-'+back);if(el){fillAll();window.scrollTo({top:el.offsetTop+innerHeight*.15,behavior:'auto'})}}else if(keep)window.scrollTo(0,keep.y)};
+function load(l,keep){L=l;try{localStorage.setItem('mm-lang',l)}catch(e){}applyStatic();const done=d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;build();if(keep){fillAll();
+   for(const [id,p] of Object.entries(keep.tabs||{})){const box=document.querySelector(`[data-sheet="${id}"]`);if(!box)continue;box.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));box.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.pane!==p)}
+   const H=document.documentElement;H.style.scrollBehavior='auto';restore(keep);requestAnimationFrame(()=>{restore(keep);H.style.scrollBehavior='';setupScroll.f&&setupScroll.f()})}};
   if(CACHE[l])return done(CACHE[l]);fetch('data.'+l+'.json').then(r=>r.json()).then(d=>{CACHE[l]=d;done(d)}).catch(()=>{document.getElementById('world').innerHTML='<p style="padding:40px">'+T('fail')+'</p>'})}
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==L)load(b.dataset.l,{y:scrollY})});
+function snap(){const mid=innerHeight/2;let best=null;
+ for(const el of document.querySelectorAll('.ab,.ant,.sou,.augc,.sect,.tabs,.igrid,.legend,.tal,.hero .stage,.chap,#intro,#cat,#fin,#sug,.veil,.ci')){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid&&(!best||r.height<best.r.height))best={el,r}}
+ const tabs={};document.querySelectorAll('[data-sheet]').forEach(b=>{const t=b.querySelector('[role=tab][aria-selected=true]');if(t)tabs[b.dataset.sheet]=t.dataset.p});
+ if(!best)return {y:scrollY,tabs};let host=best.el;while(host&&!host.id)host=host.parentElement;if(!host)return {y:scrollY,tabs};
+ const cls=best.el===host?null:'.'+best.el.classList[0];const k=cls?[...host.querySelectorAll(cls)].indexOf(best.el):0;
+ return {y:scrollY,tabs,host:host.id,cls,k,frac:(mid-best.r.top)/Math.max(1,best.r.height)}}
+function restore(a){const mid=innerHeight/2;const host=a.host&&document.getElementById(a.host);if(!host)return window.scrollTo({top:a.y,behavior:'instant'});
+ const el=a.cls?host.querySelectorAll(a.cls)[a.k]||host:host;const r=el.getBoundingClientRect();window.scrollTo({top:r.top+scrollY+a.frac*r.height-mid,behavior:'instant'})}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==L)load(b.dataset.l,snap())});
 load(L);
 
 function build(){
@@ -505,6 +590,33 @@ let curId=null;
  addEventListener('scroll',()=>{if(curEl){curEl=null;tip.classList.remove('on')}},{passive:true});
  document.addEventListener('click',()=>{curEl=null;tip.classList.remove('on')},true);}
 
+// ===== final com balões =====
+{const B=document.getElementById('bls');let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const cols=['#c8102e','#f2b330','#7a1fa2','#1f8a70','#e8e0d0','#ff6a2a','#3b82c4','#d6336c'];let h='';
+ const N=matchMedia('(max-width:640px)').matches?32:80;
+ for(let k=0;k<N;k++){const st=rnd()<.35,front=rnd()<.16,w=(front?110:44)+rnd()*(front?70:80);h+=`<div class="bl${front?' front':''}" data-sp="${(.55+rnd()*1.1).toFixed(2)}" data-dl="${(rnd()*.55).toFixed(2)}" style="bottom:${(-35+rnd()*55).toFixed(0)}vh;left:${(front?(rnd()<.5?rnd()*14-4:84+rnd()*14):rnd()*100-4).toFixed(1)}%;--w:${w.toFixed(0)}px;--d:${(2.2+rnd()*2.5).toFixed(1)}s;--r:${(2+rnd()*5).toFixed(1)}deg;color:${cols[Math.floor(rnd()*cols.length)]}"><svg viewBox="0 0 100 190" aria-hidden="true"><use href="#${st?'balS':'bal'}"/></svg></div>`}
+ B.innerHTML=h;const fin=document.getElementById('fin'),card=document.getElementById('fincard'),bls=[...B.children];
+ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+ const sug=document.getElementById('sug');const f=()=>{const vh=innerHeight,su=sug.getBoundingClientRect(),rc=fin.getBoundingClientRect();const on=su.top<vh*.9&&rc.bottom>0;B.classList.toggle('on',on);if(!on)return;const P=cl((vh-su.top)/(su.height+rc.height));const p=cl((vh-rc.top)/(rc.height));
+  card.style.opacity=cl((p-.06)/.2);card.style.transform=`translateY(${(1-cl((p-.06)/.25))*40}px) scale(${.97+cl((p-.06)/.25)*.03})`;
+  if(RM)return;
+  for(const b of bls){const q=cl((P-b.dataset.dl*.6)/(1-b.dataset.dl*.6));b.style.transform=`translateY(${-q*b.dataset.sp*115}vh)`}};
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f();}
+
+// ===== caixa de sugestões (envio por e-mail via FormSubmit) =====
+{const EP='https://formsubmit.co/ajax/gabrielricardoruckert@gmail.com';let kind='idea';
+ const $=id=>document.getElementById(id),send=$('ssend'),ok=$('sok');
+ const tag={idea:'Sugestão',bug:'Erro',help:'Quero ajudar'};
+ $('skind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#skind [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('sform').addEventListener('submit',async e=>{e.preventDefault();const t=$('stitle').value.trim(),m=$('smsg').value.trim(),n=$('sname').value.trim();ok.classList.remove('err');
+  if(m.length<5){ok.textContent=T('sugShort');ok.classList.add('err');$('smsg').focus();return}
+  if($('shoney').value)return;
+  send.disabled=true;send.textContent=T('sugSending');
+  try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`[Circo da Loucura] ${tag[kind]}: ${t||m.slice(0,60)}`,_template:'table',_captcha:'false',Tipo:tag[kind],'Título':t||'(sem título)',Mensagem:m,Contato:n||'(não informado)',Idioma:L,'Página':location.href.split('#')[0]})});
+   const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+   ok.textContent=T('sugOk');$('sform').reset();document.querySelectorAll('#skind [data-k]').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));kind='idea'}
+  catch(_){ok.textContent=T('sugErr');ok.classList.add('err')}
+  finally{send.disabled=false;send.textContent=T('sugSend')}});}
+
 let OB=null;const VIS=new Set();
 function setupScroll(){
   if(OB){OB.disconnect();VIS.clear()}
@@ -530,8 +642,8 @@ function setupScroll(){
         if(!RM){st.querySelector('.render').style.transform=`translateX(${(1-enter)*30}vw) scale(${.86+enter*.14+q*.08})`;st.querySelector('.big').style.transform=`translateX(${(1-enter)*14-Math.max(0,q-.3)/.7*45}vw)`;st.querySelector('.name').style.transform=`translateY(${(1-enter)*60-q*80}px)`}
         const rv=st.querySelector('.render');rv.style.opacity=enter;if(rv.tagName==='VIDEO'&&rv.duration&&!rv.seeking){const t=((enter*.35+q*.65)*rv.duration*1.6)%rv.duration;if(RM){}else if(Math.abs(rv.currentTime-t)>.03)rv.currentTime=t}const nm=st.querySelector('.name'),shTop=s.querySelector('.sheet .in').getBoundingClientRect().top,nb=nm.offsetTop+nm.offsetHeight;nm.style.opacity=clamp(enter*1.4-.2)*clamp((shTop-nb)/160);
         if(r.top<vh*.5&&r.bottom>vh*.5)setCur(s.dataset.id)}}
-    if(y<intro.offsetHeight-vh)setCur(null)}
-  function setCur(id){if(id===curId)return;curId=id;const h=HE.find(x=>x.id===id);document.getElementById('dname').textContent=h?h.n:T('pick');document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}})}
+    if(y<intro.offsetHeight-vh)setCur(null);const cat=document.getElementById('cat');if(cat.getBoundingClientRect().top<vh*.5)setCur(null);document.getElementById('dname').style.visibility=curId||y<vh*3?'visible':'hidden'}
+  function setCur(id){if(id===curId)return;curId=id;const h=HE.find(x=>x.id===id);const dn=document.getElementById('dname');dn.textContent=h?h.n:T('pick');document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}})}
   setupScroll.f=frame;frame();
   if(setupScroll.w)return;setupScroll.w=1;
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>setupScroll.f())}},{passive:true});addEventListener('resize',()=>setupScroll.f());
