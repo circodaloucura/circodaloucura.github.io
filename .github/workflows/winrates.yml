@@ -1,0 +1,50 @@
+name: Atualizar winrates
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # a cada 3 horas
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de coleta na Steam"
+        default: "150"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: winrates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Coletar partidas na Steam (coletor próprio)
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+        run: python3 tools/collect_steam.py "${{ github.event.inputs.minutos || '150' }}"
+      - name: Juntar com a MidwayWiki e gerar wr.json
+        run: python3 tools/update_wr.py
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add wr.json stats/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+            exit 0
+          fi
+          git config user.name "circo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Winrates atualizados ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git pull --rebase origin main
+          git push
+          # commits do GITHUB_TOKEN nem sempre disparam o Pages; pede o build explicitamente
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

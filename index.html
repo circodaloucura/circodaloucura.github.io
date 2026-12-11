@@ -71,12 +71,13 @@ button{font:inherit;color:inherit}
    <p data-t="introP">Os 31 heróis do Midway of Madness, separados por atributo e em ordem alfabética. Para cada um: as habilidades e o que mudou no evento, as antiguidades e os itens que ele pode construir, e as Lembranças e os Aprimoramentos que pode tirar.</p>
    <div class="kpis"><div><b>31</b><span data-t="kHeroes">heróis</span></div><div><b>28</b><span data-t="kAnt">antiguidades</span></div><div><b>199</b><span data-t="kItems">itens no total</span></div><div><b>186</b><span data-t="kSou">Lembranças</span></div></div>
   </div>
+  <button class="start" id="istart" type="button"><span class="sx" aria-hidden="true">✦</span><span data-t="start">Iniciar</span><span class="sx" aria-hidden="true">✦</span></button>
   <div class="hint" id="ihint" data-t="hint">Role para entrar</div>
  </div>
 </section>
 
 <style>
-.chap{position:relative;height:200vh}
+.chap{position:relative;height:160vh}
 .chap .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;align-items:center}
 .chap .bgimg{position:absolute;inset:-6%;background:center/cover;will-change:transform}
 .chap .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,5,5,.92) 0%,rgba(8,5,5,.55) 50%,rgba(8,5,5,.15) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
@@ -89,23 +90,63 @@ button{font:inherit;color:inherit}
 .chap.on .roster a{opacity:1;transform:none}
 .chap .roster .s{border-radius:999px}
 </style>
+<style>
+#istart{position:absolute;left:50%;top:calc(50% + clamp(54px,13vw,220px)*.92 + 16px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:14px;cursor:pointer;border:2px solid #f2b330;background:linear-gradient(180deg,#c8102e,#7a0a18);color:#fff4dc;font:400 clamp(22px,2.4vw,32px) Rye,Georgia,serif;letter-spacing:.06em;padding:14px 38px 16px;border-radius:999px;box-shadow:0 0 0 6px rgba(242,179,48,.18),0 0 40px rgba(200,16,46,.55),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s;animation:glowb 2.2s ease-in-out infinite}
+#istart:hover{transform:translateX(-50%) scale(1.06);box-shadow:0 0 0 8px rgba(242,179,48,.28),0 0 60px rgba(242,179,48,.55),inset 0 2px 0 rgba(255,255,255,.25)}
+#istart .sx{color:#f2b330;font-size:.7em}
+@keyframes glowb{50%{box-shadow:0 0 0 10px rgba(242,179,48,.08),0 0 60px rgba(200,16,46,.75),inset 0 2px 0 rgba(255,255,255,.25)}}
+#lineup{position:relative;padding:12vh max(4vw,14px) 10vh;background:radial-gradient(ellipse at 50% 0%,rgba(200,16,46,.22),transparent 55%),linear-gradient(#0b0708,#120b0c 40%,#0b0708)}
+#lineup .in{max-width:1320px;margin:0 auto}
+#lineup h2{font-size:clamp(40px,6vw,84px);color:var(--gold);text-align:center;text-shadow:0 0 40px rgba(242,179,48,.35)}
+#lineup .lp{text-align:center;color:var(--mut);max-width:62ch;margin:10px auto 34px}
+.lgrp{margin-top:28px}
+.lgrp h3{display:flex;align-items:center;gap:12px;font:400 clamp(26px,3vw,38px) Rye,Georgia,serif;color:var(--c);margin-bottom:12px}
+.lgrp h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c),transparent);opacity:.6}
+.lgrp h3 small{font:600 15px Barlow;color:var(--mut)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:12px}
+.lc{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--c) 45%,#1a0f10),#0d0809 75%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s,border-color .25s,opacity .5s;opacity:0;transform:translateY(26px)}
+#lineup.show .lc{opacity:1;transform:none;transition-delay:calc(var(--i)*28ms)}
+#lineup.show .lc:hover,#lineup.show .lc:focus-visible{transform:translateY(-6px);border-color:var(--c);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--c) 45%,transparent);transition-delay:0s}
+.lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .35s}
+.lc:hover img{transform:scale(1.07)}
+.lc::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(8,5,5,.95))}
+.lc b{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;font:700 19px/1.05 "Barlow Condensed";text-shadow:0 2px 8px #000}
+.lc .wr{top:8px;bottom:auto;right:8px;font-size:13px;padding:3px 6px}
+.lacts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
+.lacts button{border:1px solid rgba(242,179,48,.5);background:#160d0e;color:var(--ink);border-radius:999px;min-height:46px;padding:0 20px;font:700 17px "Barlow Condensed";cursor:pointer}
+.lacts button:hover{background:#2a1517}
+#curtain{position:fixed;inset:0;z-index:85;pointer-events:none;visibility:hidden;overflow:hidden}
+#curtain.run{visibility:visible;pointer-events:auto}
+#curtain .cl,#curtain .cr{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#4a0710 0,#7d0f1b 2.2%,#b0172a 4.4%,#d02236 5.2%,#a3162a 6.4%,#6b0c18 8.4%,#4a0710 10%);box-shadow:inset 0 0 80px rgba(0,0,0,.6);transition:transform 1.15s cubic-bezier(.7,0,.25,1)}
+#curtain .cl{left:0;transform:translateX(-102%);border-right:4px solid #f2b330}
+#curtain .cr{right:0;transform:translateX(102%);border-left:4px solid #f2b330}
+#curtain.closed .cl,#curtain.closed .cr{transform:none;transition-duration:.7s}
+#curtain .cv{position:absolute;left:0;right:0;top:0;height:13vh;z-index:2;background:radial-gradient(circle at 50% 100%,transparent 48%,#f2b330 49%,#f2b330 53%,transparent 54%) 0 100%/90px 40px repeat-x,linear-gradient(180deg,#5a0812,#9a1424 70%,#7a0f1c);box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateY(-105%);transition:transform .6s}
+#curtain.run .cv{transform:none}
+#curtain .cmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:400 clamp(28px,4vw,54px) Rye,Georgia,serif;color:#f2b330;text-shadow:0 4px 30px #000;opacity:0;transition:opacity .3s}
+#curtain.closed .cmsg{opacity:1}
+.dock{transition:transform .45s cubic-bezier(.2,.85,.25,1),opacity .35s}
+body.nodock .dock{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+</style>
+<section id="lineup" aria-labelledby="lineh"><div class="in"><h2 class="disp" id="lineh" data-t="pickYour">Escolha seu herói</h2><p class="lp" data-t="lineP"></p><div id="lgrid"></div><div class="lacts"><button type="button" id="lcat" data-t="antsBtn">Antiguidades e itens</button></div></div></section>
+<div id="curtain" aria-hidden="true"><div class="cv"></div><div class="cl"></div><div class="cr"></div><div class="cmsg" data-t="showT">Que comece o show!</div></div>
 <main id="world"></main>
 
 <style>
 .hero{position:relative;--c:var(--gold)}
-.hero .stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.hero .stage{position:relative;height:clamp(460px,68vh,720px);overflow:hidden;pointer-events:none}
 .hero .bgimg{position:absolute;inset:-4%;background:center/cover;opacity:.35;filter:saturate(.8) blur(2px)}
 .hero .glow{position:absolute;right:-10vw;top:5vh;width:80vh;height:80vh;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%);filter:blur(30px);opacity:.75}
-.hero .big{position:absolute;left:4vw;bottom:6vh;font-size:clamp(70px,15vw,260px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 70%,transparent);opacity:.5;will-change:transform}
-.hero .render{position:absolute;right:max(2vw,0px);bottom:0;height:min(96vh,120vw);aspect-ratio:1;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
-.hero .name{position:absolute;left:max(5vw,16px);top:16vh;max-width:min(560px,60vw);will-change:transform,opacity}
+.hero .big{position:absolute;left:4vw;bottom:-.12em;font-size:clamp(64px,12vw,210px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 70%,transparent);opacity:.5;will-change:transform}
+.hero .render{position:absolute;right:max(4vw,0px);top:13%;height:100%;aspect-ratio:1;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
+.hero .name{position:absolute;left:max(5vw,16px);top:max(70px,8vh);max-width:min(560px,60vw);will-change:transform,opacity}
 .hero .name .tagl{display:inline-flex;align-items:center;gap:8px;font:700 16px "Barlow Condensed";color:var(--c);background:rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);padding:4px 12px;border-radius:999px}
-.hero .name h3{font-size:clamp(46px,7vw,104px);margin:12px 0 10px;text-shadow:0 6px 40px #000}
+.hero .name h3{font-size:clamp(44px,6vw,88px);margin:10px 0 8px;text-shadow:0 6px 40px #000}
 .hero .name p{color:#e7d9cf;font-size:17px;text-shadow:0 2px 12px #000;margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .stats div{background:rgba(10,6,6,.65);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
 .stats b{display:block;color:var(--ink);font:700 20px/1.1 "Barlow Condensed";white-space:nowrap}
-.sheet{position:relative;z-index:2;margin-top:-16vh;padding:0 max(5vw,16px) 50vh}
+.sheet{position:relative;z-index:2;margin-top:-9vh;padding:0 max(5vw,16px) 7vh}
 .sheet .in{max-width:1240px;margin:0 auto;background:rgba(18,12,13,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:20px;padding:clamp(16px,3vw,32px);box-shadow:0 -30px 80px rgba(0,0,0,.6);min-height:300px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 .tabs button{border:1px solid var(--line);background:#0f0a0a;border-radius:999px;min-height:44px;padding:0 16px;font:700 16px "Barlow Condensed";cursor:pointer}
@@ -152,7 +193,7 @@ button{font:inherit;color:inherit}
 .sou{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:#0f0a0a;border:1px solid var(--line);border-radius:14px;padding:12px}
 .sou h5{margin:0;font:700 19px "Barlow Condensed"}
 .sou .meta{font-size:13px;color:var(--mut)}
-@media(max-width:760px){.hero .render{right:-18vw;opacity:.55}.hero .name{top:12vh;max-width:90vw}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tal{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.sheet{margin-top:-20vh}}
+@media(max-width:760px){.hero .render{right:-18vw;opacity:.55}.hero .name{top:12vh;max-width:90vw}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tal{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.sheet{margin-top:-6vh}.hero .stage{height:clamp(420px,62vh,600px)}}
 </style>
 
 <style>
@@ -175,7 +216,7 @@ footer a{color:var(--gold)}
 <section id="cat" aria-labelledby="cath"><div class="in">
  <h2 class="disp" id="cath" data-t="cat">Catálogo completo</h2>
  <p data-t="catP">Todos os itens da loja do modo: antiguidades, itens comuns e especiais. Toque em qualquer um para ver a receita, o efeito e quais heróis podem tê-lo.</p>
- <div class="fbar" id="fbar"><button data-f="all" aria-pressed="true" data-t="fAll">Todos</button><button data-f="antique" aria-pressed="false" data-t="fAnt">Antiguidades</button><button data-f="normal" aria-pressed="false" data-t="fNorm">Itens comuns</button><button data-f="special" aria-pressed="false" data-t="fSpec">Especiais</button><input id="cq" type="search" placeholder="Buscar item…" aria-label="Buscar item" data-tp="searchItem"></div>
+ <div class="fbar" id="fbar"><button data-f="antique" aria-pressed="true" data-t="fAnt">Antiguidades</button><button data-f="all" aria-pressed="false" data-t="fAll">Todos</button><button data-f="normal" aria-pressed="false" data-t="fNorm">Itens comuns</button><button data-f="special" aria-pressed="false" data-t="fSpec">Especiais</button><input id="cq" type="search" placeholder="Buscar item…" aria-label="Buscar item" data-tp="searchItem"></div>
  <div class="cgrid" id="cgrid"><p>Carregando…</p></div>
 </div></section>
 <style>
@@ -309,10 +350,10 @@ footer a{color:var(--gold)}
 </defs></svg>
 <canvas id="fxc"></canvas>
 <style>
-.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 16px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-direction:column;align-items:center;gap:6px}
 .dname{font:800 17px "Barlow Condensed";letter-spacing:.02em;color:var(--ink);background:rgba(14,9,9,.85);border:1px solid var(--line);border-radius:999px;padding:3px 14px;text-shadow:0 2px 10px #000;min-width:140px;text-align:center}
 .drow{display:flex;align-items:center;gap:6px;background:rgba(14,9,9,.88);backdrop-filter:blur(12px);border:1px solid rgba(242,179,48,.4);border-radius:18px;padding:6px 8px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:100%}
-.dscroll{display:flex;flex-direction:column;gap:5px;overflow-x:auto;scrollbar-width:none;padding:8px 8px 4px}
+.dscroll{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px;overflow-x:auto;scrollbar-width:none;padding:8px 8px 4px}
 .dline{display:flex;align-items:center;gap:3px}
 .dscroll::-webkit-scrollbar{display:none}
 .dgrp{display:flex;align-items:center;gap:4px;padding:0 4px 0 8px;border-left:3px solid var(--c);position:relative;border-radius:2px}
@@ -323,11 +364,108 @@ footer a{color:var(--gold)}
 .dh.on{transform:scale(1.12);margin:0 4px;outline:3px solid var(--c);outline-offset:1px;z-index:1;box-shadow:0 0 18px var(--c)}
 .dh.on:hover{transform:scale(1.25)}
 .dh:hover::after,.dh:focus-visible::after{content:attr(data-n);position:absolute;bottom:115%;left:50%;transform:translateX(-50%) scale(.75);white-space:nowrap;font:700 15px "Barlow Condensed";background:#000;padding:2px 8px;border-radius:6px;pointer-events:none}
-.dbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#241819;cursor:pointer;font-size:20px}
+.dbtn{flex:none;width:42px;height:38px;border-radius:12px;border:1px solid var(--line);background:#241819;cursor:pointer;font-size:20px}
 .mode{position:fixed;right:14px;bottom:18px;z-index:31;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(14,9,9,.88);cursor:pointer;font-size:18px}
 @media(max-width:700px){.mode{bottom:auto;top:12px}}
 </style>
 
+<style>
+/* transições curtas entre heróis */
+.veil.mini{height:18vh;margin:-9vh 0}
+.veil.mini .sm{height:120%;top:-10%}
+/* modo rápido */
+body.quick #intro,body.quick .veil{display:none}
+body.quick .chap{height:auto}
+body.quick .chap .stage{position:relative;height:auto;padding:110px 0 10vh}
+body.quick .chap h2{font-size:clamp(48px,7vw,110px)}
+body.quick .chap .roster a{opacity:1;transform:none}
+body.quick .hero .stage{height:clamp(380px,46vh,520px)}
+body.quick .hero .big{display:none}
+body.quick .hero .render{top:5%;height:104%;right:2vw}
+body.quick .hero .name{top:28px}
+body.quick .hero .name .stats{display:none}
+body.quick .sheet{margin-top:-4vh;padding-bottom:5vh}
+body.quick .hero+.hero{margin-top:0}
+/* winrate */
+.wr{position:absolute;right:2px;bottom:2px;z-index:1;font:700 11px/1 "Barlow Condensed";letter-spacing:.02em;padding:2px 4px;border-radius:4px;background:rgba(6,3,3,.88);color:#e8dbd2;pointer-events:none;white-space:nowrap;font-style:normal}
+.wr.up{color:#7ee07a}.wr.dn{color:#ff8a7a}.wr.gen{color:#a89d96;font-style:italic;background:rgba(6,3,3,.7)}
+.dchip{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font:700 15px 'Barlow Condensed';color:var(--ink)}
+.dchip span{font:500 12px Barlow;color:var(--mut)}
+body.nowr .wr,body.nowr .hwr,body.nowr .wrline,body.nowr .big2,body.nowr .tip .tw,body.nowr .wrh b,body.nowr .rk a b{display:none!important}
+.hwr:empty{display:none}
+.igrid button{position:relative}
+.ant{position:relative}
+.ant .wr{font-size:13px;padding:3px 6px;right:8px;bottom:8px}
+.dh .wr{font-size:10px;right:1px;bottom:1px;padding:1px 3px}
+@media(max-width:640px){.dh .wr{display:none}}
+.hwr{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font:600 15px "Barlow Condensed";color:#e7d9cf;background:rgba(0,0,0,.55);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:10px;padding:5px 12px;text-shadow:none}
+.hwr b{font-size:18px;color:var(--ink)}.hwr b.up{color:#7ee07a}.hwr b.dn{color:#ff8a7a}
+.wrline{font-size:13px;color:var(--mut);margin:-4px 0 12px}
+/* menu lateral de ajustes */
+.side{--pw:min(300px,calc(100vw - 52px));--sc:var(--gold);position:fixed;left:0;top:50%;z-index:34;display:flex;align-items:center;transform:translate(calc(-1 * var(--pw)),-50%);transition:transform .38s cubic-bezier(.2,.85,.25,1)}
+.side.open{transform:translate(0,-50%)}
+.side .pan{width:var(--pw);max-height:min(700px,calc(100vh - 150px));overflow:auto;background:rgba(14,9,9,.96);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);border-left:0;border-top:3px solid var(--sc);border-radius:0 18px 18px 0;padding:16px 16px 14px;box-shadow:18px 0 50px rgba(0,0,0,.6);scrollbar-width:thin;transition:border-color .3s}
+.side:not(.open) .pan{visibility:hidden;transition:visibility 0s .38s}
+.side .tab{all:unset;cursor:pointer;align-self:center;width:40px;padding:12px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(14,9,9,.92);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--sc) 65%,transparent);border-left:3px solid var(--sc);border-radius:0 14px 14px 0;box-shadow:8px 6px 26px rgba(0,0,0,.55);transition:border-color .3s,background .2s}
+.side .tab:hover{background:rgba(30,18,18,.96)}
+.side .tab:focus-visible{outline:3px solid var(--sc);outline-offset:2px}
+.side .tab .arw{width:26px;height:26px;border-radius:50%;background:var(--sc);color:#140a0a;display:grid;place-items:center;font:900 17px/1 Barlow;transition:transform .35s,background .3s}
+.side.open .tab .arw{transform:rotate(180deg)}
+.side .tab .vt{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px "Barlow Condensed";letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.side .tab .ico{font-size:15px;opacity:.85}
+.side h4{font:400 26px Rye,Georgia,serif;color:var(--sc);margin:0 0 2px;transition:color .3s}
+.side .hsub{font-size:13px;color:var(--mut);margin:0 0 6px}
+.side .grp{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.side .lbl{font:700 13px "Barlow Condensed";letter-spacing:.06em;color:var(--mut);margin:0 0 6px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:1px solid var(--line);background:#0f0a0a;border-radius:999px;min-height:38px;padding:0 10px;font:700 15px "Barlow Condensed";cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sc);color:#120a0a;border-color:var(--sc)}
+.seg button.fixed{background:#241819;border-color:var(--line);color:var(--ink);cursor:default}
+.side .note2{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.4}
+.rk{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.rk a{display:grid;grid-template-columns:18px auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 4px;border-radius:8px;color:var(--ink);text-decoration:none;font:600 15px "Barlow Condensed"}
+.rk a:hover,.rk a:focus-visible{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.rk a>i{font-style:normal;color:var(--mut);font-size:12px;text-align:right}
+.rk a span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk a b{font-size:15px}.rk a b.up{color:#7ee07a}.rk a b.dn{color:#ff8a7a}
+.rk a .s{border-radius:4px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--sc);border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:760px){.side{top:64px;transform:translate(calc(-1 * var(--pw)),0);align-items:flex-start}.side.open{transform:none}.side .tab{width:28px;padding:8px 0 10px;gap:7px;align-self:flex-start}.side .tab .arw{width:22px;height:22px;font-size:14px}.side .tab .vt{font-size:12px;letter-spacing:.18em}.side .tab .ico{display:none}.side .pan{max-height:calc(100vh - 200px)}#istart{padding:12px 28px 14px}}
+/* tela de carregamento */
+.ld{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a1013,#0b0708 70%);transition:opacity .6s,visibility 0s .6s}
+.ld.off{opacity:0;visibility:hidden}
+.ld .bx{display:grid;justify-items:center;gap:14px;text-align:center;padding:20px}
+.ld .ring{position:relative;width:120px;height:120px}
+.ld .ring i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#f2b330;box-shadow:0 0 12px #f2b330;transform:rotate(calc(var(--k)*30deg)) translateY(-52px);animation:bulb 1.2s linear infinite;animation-delay:calc(var(--k)*.1s);opacity:.25}
+@keyframes bulb{0%{opacity:1}60%,100%{opacity:.22}}
+.ld .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.ld .lt1{font:400 clamp(30px,5vw,46px)/1 Rye,Georgia,serif;color:#f2b330}
+.ld .lt2{font:600 17px "Barlow Condensed";letter-spacing:.08em;color:#d8c8bc}
+/* catálogo de antiguidades */
+.acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.ac{position:relative;background:#0f0a0a;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;transition:border-color .2s}
+.ac:hover{border-color:var(--gold)}
+.ac .top{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.ac .top b{display:block;font:700 20px/1.1 "Barlow Condensed"}
+.ac .big2{font:700 22px "Barlow Condensed";text-align:right;line-height:1}
+.ac .big2 small{display:block;font:600 11px Barlow;color:var(--mut)}
+.ac .big2.up{color:#7ee07a}.ac .big2.dn{color:#ff8a7a}
+.ac .rcp{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.ac .rcp button{all:unset;cursor:pointer;line-height:0;border-radius:4px;position:relative}
+.ac .hs{display:flex;flex-wrap:wrap;gap:4px}
+.ac .hs a{position:relative;line-height:0;border-radius:5px}
+.ac .hs a:hover .s,.ac .hs a:focus-visible .s{outline:2px solid var(--c)}
+.ac .hs .wr{font-size:10px;padding:1px 3px;right:1px;bottom:1px}
+.ac .sub2{font:700 12px "Barlow Condensed";letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin-bottom:-4px}
+.ires{margin-top:22px}
+.ires h3{font:800 22px "Barlow Condensed";color:var(--gold);margin-bottom:8px}
+.modal .wrh{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.modal .wrh a{display:flex;align-items:center;gap:6px;font:600 14px "Barlow Condensed";padding:3px 10px 3px 3px;border-radius:999px;border:1px solid var(--c);color:var(--ink);text-decoration:none}
+.modal .wrh a b.up{color:#7ee07a}.modal .wrh a b.dn{color:#ff8a7a}
+.tip .tw{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+.tip .tw b{color:var(--ink)}.tip .tw b.up{color:#7ee07a}.tip .tw b.dn{color:#ff8a7a}
+</style>
 <div class="prog" id="prog"></div>
 <style>
 .tip{position:fixed;z-index:60;left:0;top:0;width:min(360px,calc(100vw - 24px));background:rgba(20,13,14,.97);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .12s,transform .12s;font-size:14px;line-height:1.5}
@@ -356,7 +494,9 @@ footer a{color:var(--gold)}
 <button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect y="0" width="20" height="1.1"/><rect y="2.15" width="20" height="1.1"/><rect y="4.3" width="20" height="1.1"/><rect y="6.45" width="20" height="1.1"/><rect y="8.6" width="20" height="1.1"/><rect y="10.75" width="20" height="1.1"/><rect y="12.9" width="20" height="1.1"/></g><rect width="9" height="7.5" fill="#3c3b6e"/></svg><span>EN</span></button>
 <button data-l="es" aria-pressed="false" title="Español"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg><span>ES</span></button>
 </div>
-<nav class="dock" id="dock" aria-label="Todos os heróis"><div class="dname" id="dname" data-t="pick">Escolha um herói</div><div class="drow"><div class="dscroll" id="dscroll"></div><button class="dbtn" id="dsearch" aria-label="Buscar herói" title="Buscar">⌕</button></div></nav>
+<aside class="side" id="side" aria-label="Ajustes"><div class="pan" id="span" role="region"></div><button class="tab" id="stog" aria-expanded="false" aria-controls="span"><span class="arw" aria-hidden="true">›</span><span class="vt" id="svt">Ajustes</span><span class="ico" aria-hidden="true">⚙</span></button></aside>
+<div class="ld" id="ld" role="status" aria-live="polite"><div class="bx"><div class="ring"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><b>🎪</b></div><div class="lt1" id="ldt1">Circo da Loucura</div><div class="lt2" id="ldt2">Abrindo as cortinas…</div></div></div>
+<nav class="dock" id="dock" aria-label="Todos os heróis"><div class="dname" id="dname" data-t="pick">Escolha um herói</div><div class="drow"><div class="dscroll" id="dscroll"></div><div style="display:flex;flex-direction:column;gap:4px;flex:none"><button class="dbtn" id="dsearch" aria-label="Buscar herói ou item" title="Buscar">⌕</button><button class="dbtn" id="ditems" aria-label="Antiguidades" title="Antiguidades" style="font-size:17px">🏺</button></div></div></nav>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Heróis"><div class="in"><div class="top"><h2 class="disp" data-t="pickYour">Escolha seu herói</h2><button class="x" id="closeD" data-t="close">Fechar</button></div><input id="dq" type="search" placeholder="Buscar herói, habilidade, antiguidade ou Lembrança…" aria-label="Buscar" data-tp="searchAll"><div class="cols" id="dcols"></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
 
@@ -382,6 +522,27 @@ es:{title:'Circo<br>de la Locura',open:'La carpa está abierta',introP:'Los 31 h
  tBuild:'Qué construye',tAb:'Habilidades',tLm:'Recuerdos y Mejoras',changed:'Cambiada en el evento',innate:'Innata',cd:'Enfriamiento',dmgT:'Daño',MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro',talents:'Talentos',
  antH:'Antigüedades',inPool:'en el pool',gold:'de oro',recipe:'receta',Recipe:'Receta',shop:'Objetos de la tienda',cheap:'del más barato al más caro',souH:'Recuerdos',core:'principales',flex:'flexibles',coreOne:'Principal',flexOne:'Flexible',augPoss:n=>n>1?n+' mejoras posibles':'1 mejora posible',augH:'Mejoras',augSub:'posibles, valor por rareza',t1:'Común',t2:'Poco común',t3:'Rara',t4:'Legendaria',penalty:'penalización',Ability:'Habilidad',
  antique:'Antigüedad',normal:'Objeto común',special:'Especial',alsoWith:'También se puede construir con:',or:'o',buildsInto:'Se usa en',canHave:'héroes pueden obtenerlo',none:'Ninguno',nothing:'No se encontró nada.',antOne:'antigüedad',search:'Buscar héroe',noEffect:'Este objeto solo otorga atributos, sin efecto activo ni pasivo.',fail:'No se pudieron cargar los datos.',doc:'Circo de la Locura: héroes y builds de Midway of Madness (Dota 2)',sugT:'Buzón de sugerencias',sugL:'¿Viste un valor incorrecto, tienes una idea o quieres ayudar con el proyecto? Escribe aquí. Tu mensaje llega directo al responsable del sitio.',sugK:'Tipo',kIdea:'Idea de mejora',kBug:'Encontré un error',kHelp:'Quiero ayudar',sugTitle:'Título',sugTitleP:'Ej.: el valor de la Balista es distinto en el juego',sugMsg:'Mensaje',sugMsgP:'Da detalles. Si es un error, indica el héroe u objeto y lo que muestra el juego.',sugName:'Tu nombre o contacto (opcional)',sugNameP:'Nick, Discord o correo, si quieres respuesta',sugSend:'Enviar sugerencia',sugSending:'Enviando…',sugOk:'¡Sugerencia enviada! Gracias por ayudar al circo.',sugErr:'No se pudo enviar ahora. Inténtalo de nuevo en unos minutos.',sugShort:'Escribe al menos una frase en el mensaje.',sugNote:'No necesitas registrarte. Si quieres respuesta, deja un contacto en el campo opcional.',sugFrom:'Enviado por',sugLang:'Idioma de la página',credT:'Créditos',credS:'Quienes hicieron posible este circo',c1k:'Datos del juego',c1d:'Héroes, habilidades, objetos, Recuerdos y Mejoras, extraídos de los archivos del evento',c2k:'Juego, arte e iconos',c2d:'Dota 2, renders animados de los héroes e iconos de objetos y habilidades',c3k:'Escenarios de fondo',c3d:'Las carpas de la apertura y de cada atributo se generaron con IA',c4k:'Tipografía',c4d:'Fuentes libres de Google Fonts',c5k:'Código abierto',c5d:'¿Encontraste un error? Abre un issue o contribuye',c6k:'Desarrollo',c6d:'Página construida con ayuda de Claude',credD:'Proyecto de fans, sin fines comerciales y sin relación con Valve. Dota 2 es una marca registrada de Valve Corporation. Los valores pueden cambiar con las actualizaciones del evento.'}};
+
+const X18={
+pt:{cat:'Antiguidades e itens',catP:'Todas as antiguidades com a receita e os heróis que podem construí-las. Toque em uma para ver os detalhes; o número é o winrate geral de quem terminou a partida com ela.',searchAll:'Buscar herói, item, habilidade ou Lembrança…',search:'Buscar herói ou item',antsBtn:'Antiguidades e itens',
+ wrT:'Winrate',wrShow:'Mostrar %',on:'Sim',off:'Não',sortBy:'Ordenar itens por',sPrice:'Preço',sWr:'Winrate',sPick:'Uso',diff:'Dificuldade',allDiff:'Todas',diffNote:'Não dá para escolher o nível: a API pública do Steam não diz em qual dificuldade cada partida foi jogada, e nenhum site (MidwayWiki, Dotacounterpick e outros) publica esse recorte. Se algum passar a publicar, o filtro entra aqui.',
+ runs:n=>n+' partidas',upd:'Atualizado',src:'Fonte: MidwayWiki / Steam Web API',mode:'Modo de visualização',mCine:'🎬 Cinema',mFast:'⚡ Rápido',rank:'Heróis por winrate',
+ wrWith:'Winrate com',ofGames:'das partidas',pickT:'Escolhido em',games:'partidas',whoBuilds:'Quem pode construir',components:'Receita',resItems:'Itens',resHeroes:'Heróis',
+ sort_price:'do mais barato ao mais caro',sort_wr:'do maior para o menor winrate',sort_pick:'dos mais usados para os menos usados',
+ wrLegend:'% = winrate das partidas em que este herói terminou com o item (todas as dificuldades). Verde: acima do winrate do herói; vermelho: abaixo; cinza em itálico: média do item com todos os heróis, quando não há partidas suficientes deste herói com ele.',diffOnly:'única opção com dados públicos',start:'Iniciar',showT:'Que comece o show!',lineP:'Os 31 heróis do picadeiro, por atributo. Toque em um para ver o que ele constrói, as habilidades, as Lembranças e os Aprimoramentos.',ownSrc:n=>n+' partidas contadas pelo coletor do próprio site',genT:'Média do item (todos os heróis)',avg:'média',heroWR:'Winrate',heroPR:'Escolhido em',wrBy:'Winrate por herói',noData:'sem dados suficientes',settings:'Ajustes',setSub:'Winrate, ordem dos itens e modo de visualização',openS:'Abrir ajustes',closeS:'Fechar ajustes',ldT:'Abrindo as cortinas…',wrLoading:'Carregando winrate…'},
+en:{cat:'Antiques and items',catP:'Every antique with its recipe and the heroes who can build it. Tap one for details; the number is the overall win rate of runs that ended with it.',searchAll:'Search hero, item, ability or Souvenir…',search:'Search hero or item',antsBtn:'Antiques and items',
+ wrT:'Win rate',wrShow:'Show %',on:'On',off:'Off',sortBy:'Sort items by',sPrice:'Price',sWr:'Win rate',sPick:'Usage',diff:'Difficulty',allDiff:'All',diffNote:'Levels can\'t be picked: the public Steam API doesn\'t say which difficulty each run was played on, and no site (MidwayWiki, Dotacounterpick and others) publishes that split. If one starts to, the filter goes here.',
+ runs:n=>n+' runs',upd:'Updated',src:'Source: MidwayWiki / Steam Web API',mode:'View mode',mCine:'🎬 Cinema',mFast:'⚡ Quick',rank:'Heroes by win rate',
+ wrWith:'Win rate with',ofGames:'of runs',pickT:'Picked in',games:'runs',whoBuilds:'Who can build it',components:'Recipe',resItems:'Items',resHeroes:'Heroes',
+ sort_price:'cheapest to most expensive',sort_wr:'highest to lowest win rate',sort_pick:'most to least used',
+ wrLegend:'% = win rate of runs where this hero ended with the item (all difficulties). Green: above the hero\'s win rate; red: below; grey italic: the item\'s average across all heroes, when this hero has too few runs with it.',diffOnly:'only option with public data',start:'Start',showT:'Let the show begin!',lineP:'All 31 heroes of the big top, by attribute. Tap one to see what it builds, its abilities, Souvenirs and Augments.',ownSrc:n=>n+' runs counted by this site\'s own collector',genT:'Item average (all heroes)',avg:'average',heroWR:'Win rate',heroPR:'Picked in',wrBy:'Win rate by hero',noData:'not enough data',settings:'Settings',setSub:'Win rate, item order and view mode',openS:'Open settings',closeS:'Close settings',ldT:'Raising the curtain…',wrLoading:'Loading win rates…'},
+es:{cat:'Antigüedades y objetos',catP:'Todas las antigüedades con su receta y los héroes que pueden construirlas. Toca una para ver los detalles; el número es el winrate general de las partidas que terminaron con ella.',searchAll:'Buscar héroe, objeto, habilidad o Recuerdo…',search:'Buscar héroe u objeto',antsBtn:'Antigüedades y objetos',
+ wrT:'Winrate',wrShow:'Mostrar %',on:'Sí',off:'No',sortBy:'Ordenar objetos por',sPrice:'Precio',sWr:'Winrate',sPick:'Uso',diff:'Dificultad',allDiff:'Todas',diffNote:'No se puede elegir el nivel: la API pública de Steam no dice en qué dificultad se jugó cada partida, y ningún sitio (MidwayWiki, Dotacounterpick y otros) publica ese dato. Si alguno empieza a hacerlo, el filtro irá aquí.',
+ runs:n=>n+' partidas',upd:'Actualizado',src:'Fuente: MidwayWiki / Steam Web API',mode:'Modo de vista',mCine:'🎬 Cine',mFast:'⚡ Rápido',rank:'Héroes por winrate',
+ wrWith:'Winrate con',ofGames:'de las partidas',pickT:'Elegido en',games:'partidas',whoBuilds:'Quién puede construirla',components:'Receta',resItems:'Objetos',resHeroes:'Héroes',
+ sort_price:'del más barato al más caro',sort_wr:'de mayor a menor winrate',sort_pick:'de más a menos usados',
+ wrLegend:'% = winrate de las partidas en que este héroe terminó con el objeto (todas las dificultades). Verde: por encima del winrate del héroe; rojo: por debajo; gris en cursiva: media del objeto con todos los héroes, cuando este héroe tiene pocas partidas con él.',diffOnly:'única opción con datos públicos',start:'Comenzar',showT:'¡Que empiece el show!',lineP:'Los 31 héroes de la carpa, por atributo. Toca uno para ver qué construye, sus habilidades, Recuerdos y Mejoras.',ownSrc:n=>n+' partidas contadas por el recolector del propio sitio',genT:'Media del objeto (todos los héroes)',avg:'media',heroWR:'Winrate',heroPR:'Elegido en',wrBy:'Winrate por héroe',noData:'sin datos suficientes',settings:'Ajustes',setSub:'Winrate, orden de los objetos y modo de vista',openS:'Abrir ajustes',closeS:'Cerrar ajustes',ldT:'Abriendo el telón…',wrLoading:'Cargando winrate…'}};
+for(const k in X18)Object.assign(I18N[k],X18[k]);
 let L=(()=>{try{const s=localStorage.getItem('mm-lang');if(s&&I18N[s])return s}catch(e){}const n=(navigator.language||'pt').slice(0,2);return n==='es'?'es':n==='en'?'en':'pt'})();
 const T=(k,...a)=>{const v=I18N[L][k]??I18N.pt[k]??k;return typeof v==='function'?v(...a):v};
 const ATC={str:'var(--str)',agi:'var(--agi)',int:'var(--int)',uni:'var(--uni)'};
@@ -394,6 +555,20 @@ const g=n=>Number(n).toLocaleString({pt:'pt-BR',en:'en-US',es:'es-ES'}[L]);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NOV=['keeper_of_the_light'];const VID=(()=>{const v=document.createElement('video');const ua=navigator.userAgent;const safari=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua);return !safari&&!!v.canPlayType('video/webm; codecs="vp9"')})();
 let D,SP,HE=[],IT={};
+let WR=null,HASHOK=false;const H0=decodeURIComponent(location.hash.replace(/^#(h-)?/,''));
+const ST=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('mm-st')||'{}')}catch(e){}return Object.assign({wr:true,sort:'price',mode:'cine'},o)})();
+const saveST=()=>{try{localStorage.setItem('mm-st',JSON.stringify(ST))}catch(e){}};
+document.body.classList.toggle('nowr',!ST.wr);document.body.classList.toggle('quick',ST.mode==='fast');
+const pct=v=>v==null?'':Number(v).toLocaleString({pt:'pt-BR',en:'en-US',es:'es-ES'}[L],{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const hWR=id=>WR&&WR.h[id];
+const iWR=(hid,iid)=>{const h=WR&&WR.h[hid];return h&&h.it&&h.it[iid]};
+const cls=(v,b)=>v==null||b==null?'':v>=b+1?'up':v<=b-1?'dn':'';
+const wrB=(hid,iid)=>{const x=iWR(hid,iid);if(x)return `<i class="wr ${cls(x[0],hWR(hid)?.wr)}">${pct(x[0])}</i>`;const gl=WR&&WR.i[iid];return gl?`<i class="wr gen">${pct(gl[0])}</i>`:''};
+const hwrHTML=id=>{const x=hWR(id);if(!x||x.wr==null)return '';return `<span>${T('heroWR')} <b class="${cls(x.wr,WR.base)}">${pct(x.wr)}</b></span><span>${T('heroPR')} <b>${pct(x.pr)}</b></span><span>${g(x.g)} ${T('games')}</span>`};
+function setHash(id){if(!HASHOK)return;const want=id?'#'+id:'';if(location.hash===want)return;try{history.replaceState(null,'',want||location.pathname+location.search)}catch(e){}}
+fetch('wr.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.h)return;WR=d;if(HE.length)refreshWR()}).catch(()=>{});
+function refreshWR(){buildLineup();buildDrawer();renderSide();document.querySelectorAll('[data-hwr]').forEach(e=>e.innerHTML=hwrHTML(e.dataset.hwr));refreshBD();buildCatalog.r&&buildCatalog.r()}
+function refreshBD(){document.querySelectorAll('[data-sheet][data-done]').forEach(el=>{const h=HE.find(x=>x.id===el.dataset.sheet);const p=el.querySelector('[data-pane=bd]');if(h&&p)p.innerHTML=bdHTML(h)})}
 const SHEET={q:'sp_q.webp',it:'sp_it.webp',h:'sp_h.webp'};
 function ic(code,w,h){ if(!code)return `<span class="s" style="width:${w}px;height:${h||w}px;background:#2a1d1d"></span>`;
   const k=code.match(/^[a-z]+/)[0],i=+code.slice(k.length),[cw,ch,cols,rows]=SP[k];const sx=w/cw,sy=(h||w*ch/cw)/ch;const W=w,H=h||Math.round(w*ch/cw);
@@ -402,12 +577,14 @@ const iic=(id,w)=>ic(IT[id]?.ic,w||48,(w||48)*64/88);
 
 const CACHE={};
 function applyStatic(){document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[L];document.title=T('doc');document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
-function load(l,keep){L=l;try{localStorage.setItem('mm-lang',l)}catch(e){}applyStatic();const done=d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;build();if(keep){fillAll();
+const LD=document.getElementById('ld');function ldOn(){document.getElementById('ldt1').innerHTML=T('title').replace('<br>',' ');document.getElementById('ldt2').textContent=T('ldT');LD.classList.remove('off')}
+function ldOff(){const img=new Image();img.src='bg/main.webp';Promise.race([img.decode?img.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,3500))]).then(()=>requestAnimationFrame(()=>LD.classList.add('off')))}
+function load(l,keep){L=l;try{localStorage.setItem('mm-lang',l)}catch(e){}applyStatic();if(!CACHE[l])ldOn();const done=d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;build();renderSide();if(!keep&&!HASHOK){if(H0&&HE.some(h=>h.id===H0)){go(H0,true);requestAnimationFrame(()=>{go(H0,true);HASHOK=true})}else HASHOK=true}ldOff();if(keep){fillAll();
    for(const [id,p] of Object.entries(keep.tabs||{})){const box=document.querySelector(`[data-sheet="${id}"]`);if(!box)continue;box.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));box.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.pane!==p)}
    const H=document.documentElement;H.style.scrollBehavior='auto';restore(keep);requestAnimationFrame(()=>{restore(keep);H.style.scrollBehavior='';setupScroll.f&&setupScroll.f()})}};
-  if(CACHE[l])return done(CACHE[l]);fetch('data.'+l+'.json').then(r=>r.json()).then(d=>{CACHE[l]=d;done(d)}).catch(()=>{document.getElementById('world').innerHTML='<p style="padding:40px">'+T('fail')+'</p>'})}
+  if(CACHE[l])return done(CACHE[l]);fetch('data.'+l+'.json').then(r=>r.json()).then(d=>{CACHE[l]=d;done(d)}).catch(()=>{document.getElementById('world').innerHTML='<p style="padding:40px">'+T('fail')+'</p>';LD.classList.add('off')})}
 function snap(){const mid=innerHeight/2;let best=null;
- for(const el of document.querySelectorAll('.ab,.ant,.sou,.augc,.sect,.tabs,.igrid,.legend,.tal,.hero .stage,.chap,#intro,#cat,#fin,#sug,.veil,.ci')){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid&&(!best||r.height<best.r.height))best={el,r}}
+ for(const el of document.querySelectorAll('.ab,.ant,.sou,.augc,.sect,.tabs,.igrid,.legend,.tal,.hero .stage,.chap,#intro,#lineup,.lc,.ac,#cat,#fin,#sug,.veil,.ci')){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid&&(!best||r.height<best.r.height))best={el,r}}
  const tabs={};document.querySelectorAll('[data-sheet]').forEach(b=>{const t=b.querySelector('[role=tab][aria-selected=true]');if(t)tabs[b.dataset.sheet]=t.dataset.p});
  if(!best)return {y:scrollY,tabs};let host=best.el;while(host&&!host.id)host=host.parentElement;if(!host)return {y:scrollY,tabs};
  const cls=best.el===host?null:'.'+best.el.classList[0];const k=cls?[...host.querySelectorAll(cls)].indexOf(best.el):0;
@@ -419,7 +596,7 @@ load(L);
 
 function build(){
   const W=document.getElementById('world');let html='';
-  const veil=(lbl,c,hue)=>`<div class="veil" style="--c:${c};--hue:${hue}deg" aria-hidden="true"><div class="fog"></div><div class="sm a" data-dx="-1"></div><div class="sm c" data-dx="1.4"></div><div class="sm b" data-dx="1"></div></div>`;
+  const veil=(lbl,c,hue,mini)=>`<div class="veil${mini?' mini':''}" style="--c:${c};--hue:${hue}deg" aria-hidden="true"><div class="fog"></div><div class="sm a" data-dx="-1"></div><div class="sm c" data-dx="1.4"></div><div class="sm b" data-dx="1"></div></div>`;
   const HUE={str:-10,agi:110,int:200,uni:30};
   for(const a of AORD){
     const hs=HE.filter(h=>h.a===a);
@@ -427,31 +604,36 @@ function build(){
     html+=`<section class="chap" id="chap-${a}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="shade"></div><div class="txt"><div class="eyebrow">${hs.length} ${T('heroes')} · ${esc(AT[a][1])}</div><h2 class="disp">${esc(AT[a][0])}</h2><div class="roster">${hs.map((h,i)=>`<a href="#h-${h.id}" style="transition-delay:${i*50}ms">${ic(h.ic,64,36)}${esc(h.n)}</a>`).join('')}</div></div></div></section>`;
     hs.forEach((h,hi)=>{
       const b=h.b;
-      html+=veil((hi?'Próximo: ':'Primeiro: ')+h.n,AT[a][2],HUE[a]);
-      html+=`<section class="hero" id="h-${h.id}" data-id="${h.id}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="glow"></div><div class="big disp">${esc(h.n)}</div>${VID&&!NOV.includes(h.id)?`<video class="render" muted playsinline preload="none" poster="r/${h.id}.webp" data-src="v/${h.id}.webm" aria-hidden="true"></video>`:`<img class="render" src="r/${h.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}<div class="name"><span class="tagl">${esc(AT[a][0])}${h.starter?' · '+T('starter'):h.cogs?` · ${g(h.cogs)} ${T('cogs')}`:''}</span><h3 class="disp">${esc(h.n)}</h3><p>${h.ab.filter(x=>!x.inn).length} ${T('abilities')} · ${h.ant.length} ${T('antiques')} · ${h.sou.length} ${T('souvenirs')} · ${h.aff.length} ${T('augments')}</p><div class="stats"><div><b>${b.hp}</b>${T('hp')}</div><div><b>${b.mana}</b>${T('mana')}</div><div><b>${b.armor}</b>${T('armor')}</div><div><b>${b.damage_min}–${b.damage_max}</b>${T('dmg')}</div><div><b>${b.move_speed}</b>${T('ms')}</div><div><b>${b.attack_range}</b>${b.is_ranged?T('range'):T('melee')}</div><div><b>${b.str}+${b.str_gain}</b>${T('strS')}</div><div><b>${b.agi}+${b.agi_gain}</b>${T('agiS')} · <b style="display:inline;font-size:inherit">${b.int}+${b.int_gain}</b> ${T('intS')}</div></div></div></div><div class="sheet"><div class="in" data-sheet="${h.id}"><p style="color:var(--mut)">${T('loading')}</p></div></div></section>`;
+      html+=veil('',AT[a][2],HUE[a],true);
+      html+=`<section class="hero" id="h-${h.id}" data-id="${h.id}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="glow"></div><div class="big disp">${esc(h.n)}</div>${VID&&!NOV.includes(h.id)?`<video class="render" muted playsinline preload="none" poster="r/${h.id}.webp" data-src="v/${h.id}.webm" aria-hidden="true"></video>`:`<img class="render" src="r/${h.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}<div class="name"><span class="tagl">${esc(AT[a][0])}${h.starter?' · '+T('starter'):h.cogs?` · ${g(h.cogs)} ${T('cogs')}`:''}</span><h3 class="disp">${esc(h.n)}</h3><p>${h.ab.filter(x=>!x.inn).length} ${T('abilities')} · ${h.ant.length} ${T('antiques')} · ${h.sou.length} ${T('souvenirs')} · ${h.aff.length} ${T('augments')}</p><div class="hwr" data-hwr="${h.id}">${hwrHTML(h.id)}</div><div class="stats"><div><b>${b.hp}</b>${T('hp')}</div><div><b>${b.mana}</b>${T('mana')}</div><div><b>${b.armor}</b>${T('armor')}</div><div><b>${b.damage_min}–${b.damage_max}</b>${T('dmg')}</div><div><b>${b.move_speed}</b>${T('ms')}</div><div><b>${b.attack_range}</b>${b.is_ranged?T('range'):T('melee')}</div><div><b>${b.str}+${b.str_gain}</b>${T('strS')}</div><div><b>${b.agi}+${b.agi_gain}</b>${T('agiS')} · <b style="display:inline;font-size:inherit">${b.int}+${b.int_gain}</b> ${T('intS')}</div></div></div></div><div class="sheet"><div class="in" data-sheet="${h.id}"><p style="color:var(--mut)">${T('loading')}</p></div></div></section>`;
     });
   }
   html+=veil('Catálogo completo','var(--gold)',30);
   W.innerHTML=html;
-  buildDrawer();buildCatalog();setupScroll();
+  buildLineup();buildDrawer();buildCatalog();setupScroll();
   const q=[...document.querySelectorAll('[data-sheet]')];const idle=window.requestIdleCallback||(f=>setTimeout(f,60));const step=()=>{const el=q.shift();if(!el)return;fillSheet(el);idle(step)};idle(step);
 }
 
+function buildLineup(){const g=document.getElementById('lgrid');let k=0;
+  g.innerHTML=AORD.map(a=>{const hs=HE.filter(h=>h.a===a);return `<div class="lgrp" style="--c:${AT[a][2]}"><h3>${esc(AT[a][0])} <small>${hs.length} ${T('heroes')}</small></h3><div class="lg">${hs.map(h=>`<a class="lc" href="#h-${h.id}" style="--i:${k++}"><img src="t/${h.id}.webp" alt="" loading="lazy" decoding="async">${(x=>x&&x.wr!=null?`<i class="wr ${cls(x.wr,WR.base)}">${pct(x.wr)}</i>`:'')(hWR(h.id))}<b>${esc(h.n)}</b></a>`).join('')}</div></div>`}).join('')}
+function sortIds(hid,ids){const c=id=>IT[id].cost||0;const v=(id,n)=>{const x=iWR(hid,id);if(x)return -(1000+x[n]);const gl=WR&&WR.i[id];return gl?-(n?gl[1]:gl[0]):1};const k={price:c,wr:id=>v(id,0),pick:id=>v(id,1)}[ST.sort]||c;return ids.filter(id=>IT[id]).sort((a,b)=>k(a)-k(b)||c(a)-c(b))}
+function bdHTML(h){
+  const ants=sortIds(h.id,h.ant).map(id=>{const it=IT[id];const v=it.r&&it.r.v&&it.r.v[0]||[];return `<button class="ant" data-item="${id}">${iic(id,66)}<span><b>${esc(it.n)}</b><span class="gold">${g(it.cost)} ${T('gold')}</span><span class="rc">${v.map(c=>iic(c,30)).join('<span>+</span>')}${it.r&&it.r.cost?`<span>+ ${T('recipe')} ${g(it.r.cost)}</span>`:''}</span></span>${wrB(h.id,id)}</button>`}).join('');
+  const its=sortIds(h.id,h.items).map(id=>`<button data-item="${id}" aria-label="${esc(IT[id].n)}">${iic(id,52)}${wrB(h.id,id)}</button>`).join('');
+  return `${WR&&WR.h[h.id]?.it?`<p class="wrline">${T('wrLegend')}</p>`:''}<div class="sect">${T('antH')} <small>${h.ant.length} ${T('inPool')}, ${T('sort_'+ST.sort)}</small></div><div class="antg">${ants}</div><div class="sect">${T('shop')} <small>${h.items.length} ${T('inPool')}, ${T('sort_'+ST.sort)}</small></div><div class="igrid">${its}</div>`}
 function sheetHTML(h){
   const tabs=[['bd',T('tBuild')],['ab',T('tAb')],['lm',T('tLm')]];
   const abs=h.ab.map(a=>`<div class="ab">${ic(a.ic,72)}<div><h4>${esc(a.n)}${a.en&&a.en!==a.n?`<small>${esc(a.en)}</small>`:''}${a.dc?`<span class="badge">${T('changed')}</span>`:''}${a.inn?`<span class="badge g">${T('innate')}</span>`:''}</h4><div class="desc">${a.d||''}</div>
    <div class="kv">${a.cd&&a.cd!=='None'?`<span>${T('cd')} <b>${esc(a.cd)}</b></span>`:''}${a.mc&&a.mc!=='None'?`<span>${T('mana')} <b>${esc(a.mc)}</b></span>`:''}${a.dmg?`<span>${T('dmgT')} <b>${['MAGICAL','PHYSICAL','PURE'].includes(a.dmg)?T(a.dmg):esc(a.dmg.toLowerCase())}</b></span>`:''}${a.st.map(s=>`<span class="${s.dc?'dc':''}">${esc(s.l)} <b>${esc(s.v)}</b></span>`).join('')}</div>
    ${a.sc?`<div class="aghs"><b>Aghanim's Scepter:</b> ${a.sc}</div>`:''}${a.sh?`<div class="aghs" style="border-color:var(--agi)"><b>Aghanim's Shard:</b> ${a.sh}</div>`:''}${a.note?`<div class="note">${esc(a.note)}</div>`:''}</div></div>`).join('');
   const tal=h.tal.length?`<div class="sect">${T('talents')}</div><div class="tal">${h.tal.map(t=>`<div>${esc(t.replace(/\?/g,'—'))}</div>`).join('')}</div>`:'';
-  const ants=h.ant.filter(id=>IT[id]).map(id=>{const it=IT[id];const v=it.r&&it.r.v&&it.r.v[0]||[];return `<button class="ant" data-item="${id}">${iic(id,66)}<span><b>${esc(it.n)}</b><span class="gold">${g(it.cost)} ${T('gold')}</span><span class="rc">${v.map(c=>iic(c,30)).join('<span>+</span>')}${it.r&&it.r.cost?`<span>+ ${T('recipe')} ${g(it.r.cost)}</span>`:''}</span></span></button>`}).join('');
-  const its=h.items.filter(id=>IT[id]).sort((x,y)=>(IT[x].cost||0)-(IT[y].cost||0)).map(id=>`<button data-item="${id}" aria-label="${esc(IT[id].n)}">${iic(id,52)}</button>`).join('');
   const groups={};h.aff.forEach(x=>(groups[x.t+'|'+x.p]=groups[x.t+'|'+x.p]||[]).push(x));
   const abIc=Object.fromEntries(h.ab.map(a=>[a.n,a.ic]));
   const augs=Object.entries(groups).map(([k,xs])=>{const [t,p]=k.split('|');return `<div class="augc"><h5>${ic(abIc[t],30)}${esc(t)}${p!=='Ability'?`<span class="badge g">${esc(POOL[p]||p)}</span>`:''}</h5>${xs.flatMap(x=>x.s).map(s=>`<div class="augr"><span>${esc(s.l)}${s.neg?' ('+T('penalty')+')':''}</span><span class="tiers">${['common','uncommon','rare','legendary'].map((r,i)=>s.t&&s.t[r]!=null?`<i class="t${i+1}">${s.t[r]>0&&!s.neg?'+':''}${s.t[r]}${s.pct?'%':''}</i>`:'').join('')}</span></div>`).join('')}</div>`}).join('');
-  const sous=h.sou.map(s=>`<div class="sou">${ic(s.ic,64)}<div><h5>${esc(s.n)}</h5><div class="meta">${s.k==='core'?T('coreOne'):T('flexOne')} · <span class="gold">${g(s.cost)} ${T('gold')}</span>${s.na?' · '+T('augPoss',s.na):''}</div><div class="desc" style="font-size:15px">${s.d}</div></div></div>`).join('');
+  const sous=h.sou.map(s=>`<div class="sou" style="position:relative">${(x=>x?`<i class="wr ${cls(x[0],hWR(h.id)?.wr)}" style="font-size:13px;padding:3px 6px;right:8px;bottom:8px">${pct(x[0])}</i>`:'')(iWR(h.id,s.id))}${ic(s.ic,64)}<div><h5>${esc(s.n)}</h5><div class="meta">${s.k==='core'?T('coreOne'):T('flexOne')} · <span class="gold">${g(s.cost)} ${T('gold')}</span>${s.na?' · '+T('augPoss',s.na):''}</div><div class="desc" style="font-size:15px">${s.d}</div></div></div>`).join('');
   return `<div class="tabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-p="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
   <div class="pane" data-pane="ab" hidden>${abs}${tal}</div>
-  <div class="pane" data-pane="bd"><div class="sect">${T('antH')} <small>${h.ant.length} ${T('inPool')}</small></div><div class="antg">${ants}</div><div class="sect">${T('shop')} <small>${h.items.length} ${T('inPool')}, ${T('cheap')}</small></div><div class="igrid">${its}</div></div>
+  <div class="pane" data-pane="bd">${bdHTML(h)}</div>
   <div class="pane" data-pane="lm" hidden><div class="sect">${T('souH')} <small>${h.sou.filter(s=>s.k==='core').length} ${T('core')}, ${h.sou.filter(s=>s.k!=='core').length} ${T('flex')}</small></div><div class="aug" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))">${sous}</div><div class="sect">${T('augH')} <small>${h.aff.length} ${T('augSub')}</small></div><div class="legend"><span><i class="t1"></i>${T('t1')}</span><span><i class="t2"></i>${T('t2')}</span><span><i class="t3"></i>${T('t3')}</span><span><i class="t4"></i>${T('t4')}</span></div><div class="aug">${augs}</div></div>`;
 }
 function fillSheet(el){if(el.dataset.done)return;el.dataset.done=1;const h=HE.find(x=>x.id===el.dataset.sheet);el.innerHTML=sheetHTML(h)}
@@ -464,7 +646,8 @@ document.addEventListener('click',e=>{
   if(e.target.id==='modal')closeAll();
 });
 function fillAll(){document.querySelectorAll('[data-sheet]').forEach(fillSheet)}
-function go(id){const el=document.getElementById('h-'+id);if(!el)return;fillAll();window.scrollTo({top:el.offsetTop+(innerHeight*.15),behavior:RM?'auto':'smooth'})}
+function go(id,inst){const el=document.getElementById('h-'+id);if(!el)return;fillAll();const top=el.offsetTop;const far=Math.abs(top-scrollY)>innerHeight*2.5;window.scrollTo({top,behavior:RM||far||inst?'instant':'smooth'});setHash(id)}
+addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.replace(/^#(h-)?/,''));if(HE.some(h=>h.id===id))go(id,true)});
 
 function openItem(id){const it=IT[id];if(!it)return;const m=document.getElementById('modal');
   const tree=(iid,d)=>{const x=IT[iid];if(!x)return '';const v=x.r&&x.r.v&&x.r.v[0]||[];return `<div class="row" style="padding-left:${d*22}px">${d?'<span style="color:var(--mut)">└</span>':''}<button data-item="${iid}">${iic(iid,40)}<b>${esc(x.n)}</b></button><span class="gold">${g(x.cost)}</span></div>`+v.map(c=>tree(c,d+1)).join('')+(x.r&&x.r.cost?`<div class="row" style="padding-left:${(d+1)*22}px;color:var(--mut)">└ ${T('Recipe')} ${g(x.r.cost)}</div>`:'')};
@@ -474,7 +657,7 @@ function openItem(id){const it=IT[id];if(!it)return;const m=document.getElementB
   document.getElementById('mbox').innerHTML=`<div class="hd">${iic(id,88)}<div><h3>${esc(it.n)}</h3><div class="meta" style="color:var(--mut)">${it.en!==it.n?esc(it.en)+' · ':''}${T(it.c)} · <span class="gold">${g(it.cost)} ${T('gold')}</span></div></div></div>
   <div class="desc">${it.d||''}</div>${it.r?`<h4 class="cond" style="font-size:20px;margin-top:16px">${T('Recipe')}</h4><div class="tree">${tree(id,0)}</div>${alt}`:''}
   ${used.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${T('buildsInto')}</h4><div class="igrid">${used.map(u=>`<button data-item="${u}" aria-label="${esc(IT[u].n)}">${iic(u,52)}</button>`).join('')}</div>`:''}
-  ${users.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${users.length} ${T('canHave')}</h4><div class="hl">${users.map(h=>`<a href="#h-${h.id}" style="--c:${AT[h.a][2]}">${esc(h.n)}</a>`).join('')}</div>`:''}
+  ${users.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${users.length} ${T('canHave')}</h4>${WR?`<div class="wrh">${users.sort((a,b)=>(iWR(b.id,id)?.[0]??-1)-(iWR(a.id,id)?.[0]??-1)||a.n.localeCompare(b.n)).map(h=>{const x=iWR(h.id,id);return `<a href="#h-${h.id}" style="--c:${AT[h.a][2]}">${ic(h.ic,40,22)}${esc(h.n)}${x?` <b class="${cls(x[0],hWR(h.id)?.wr)}">${pct(x[0])}</b>`:''}</a>`}).join('')}</div>${WR.i[id]?`<p class="note wrline" style="margin-top:10px">${T('wrT')}: <b>${pct(WR.i[id][0])}</b> · ${g(WR.i[id][2])} ${T('games')} · ${T('avg')} ${pct(WR.base)}</p>`:''}`:`<div class="hl">${users.map(h=>`<a href="#h-${h.id}" style="--c:${AT[h.a][2]}">${esc(h.n)}</a>`).join('')}</div>`}`:''}
   <p style="text-align:right;margin:18px 0 0"><button class="x" onclick="document.getElementById('modal').classList.remove('on')" style="background:#241819;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer">${T('close')}</button></p>`;
   m.classList.add('on')}
 function closeAll(){document.getElementById('modal').classList.remove('on');document.getElementById('drawer').classList.remove('on')}
@@ -482,23 +665,35 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 function buildDrawer(){
   const c=document.getElementById('dcols');
-  const render=buildDrawer.r=q=>{c.innerHTML=AORD.map(a=>{const hs=HE.filter(h=>h.a===a&&(!q||norm(h.n+' '+h.ab.map(x=>x.n+' '+x.en).join(' ')+' '+h.ant.map(i=>IT[i]?.n).join(' ')+' '+h.sou.map(s=>s.n).join(' ')).includes(q)));return `<div style="--c:${AT[a][2]}"><h3>${esc(AT[a][0])} <small style="font:500 14px Barlow;color:var(--mut)">${hs.length}</small></h3>${hs.map(h=>`<a href="#h-${h.id}">${ic(h.ic,72,40)}${esc(h.n)}</a>`).join('')||`<p style="color:var(--mut)">${T('none')}</p>`}</div>`}).join('')};
+  const render=buildDrawer.r=q=>{c.innerHTML=AORD.map(a=>{const hs=HE.filter(h=>h.a===a&&(!q||norm(h.n+' '+h.ab.map(x=>x.n+' '+x.en).join(' ')+' '+h.ant.map(i=>IT[i]?.n).join(' ')+' '+h.sou.map(s=>s.n).join(' ')).includes(q)));return `<div style="--c:${AT[a][2]}"><h3>${esc(AT[a][0])} <small style="font:500 14px Barlow;color:var(--mut)">${hs.length}</small></h3>${hs.map(h=>`<a href="#h-${h.id}">${ic(h.ic,72,40)}${esc(h.n)}</a>`).join('')||`<p style="color:var(--mut)">${T('none')}</p>`}</div>`}).join('')
+   +(q?(l=>l.length?`<div class="ires" style="grid-column:1/-1"><h3>${T('resItems')} <small style="font:500 14px Barlow;color:var(--mut)">${l.length}</small></h3><div class="cgrid">${l.slice(0,60).map(([id,x])=>`<button class="ci" data-item="${id}">${iic(id,52)}<span><b>${esc(x.n)}</b><span>${x.cost?g(x.cost)+' '+T('gold'):'—'}${x.c==='antique'?' · '+T('antOne'):''}</span></span></button>`).join('')}</div></div>`:'')(Object.entries(IT).filter(([id,x])=>norm(x.n+' '+x.en).includes(q)).sort((a,b)=>(a[1].c==='antique'?0:1)-(b[1].c==='antique'?0:1)||(a[1].cost||0)-(b[1].cost||0))):'')};
   const ds=document.getElementById('dscroll');
-  const grp=a=>`<div class="dgrp" style="--c:${AT[a][2]}" title="${AT[a][0]}">${HE.filter(h=>h.a===a).map(h=>`<button class="dh" data-go="${h.id}" data-n="${esc(h.n)}" aria-label="${esc(h.n)}" style="--c:${AT[a][2]}">${ic(h.ic,56,31)}</button>`).join('')}</div>`;
+  const grp=a=>`<div class="dgrp" style="--c:${AT[a][2]}" title="${AT[a][0]}">${HE.filter(h=>h.a===a).map(h=>`<button class="dh" data-go="${h.id}" data-n="${esc(h.n)}" aria-label="${esc(h.n)}" style="--c:${AT[a][2]}">${ic(h.ic,56,31)}${(x=>x&&x.wr!=null?`<i class="wr ${cls(x.wr,WR.base)}">${Math.round(x.wr)}%</i>`:'')(hWR(h.id))}</button>`).join('')}</div>`;
   ds.innerHTML=`<div class="dline">${grp('str')}${grp('agi')}</div><div class="dline">${grp('int')}${grp('uni')}</div>`;
   const dq=document.getElementById('dq');render(norm(dq.value.trim()));
-  document.getElementById('dsearch').setAttribute('aria-label',T('search'));
+  document.getElementById('dsearch').setAttribute('aria-label',T('search'));const di=document.getElementById('ditems');di.setAttribute('aria-label',T('antsBtn'));di.title=T('antsBtn');
   if(buildDrawer.w)return;buildDrawer.w=1;
   ds.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+  document.getElementById('ditems').onclick=()=>{closeAll();const c=document.getElementById('cat');window.scrollTo({top:c.offsetTop,behavior:Math.abs(c.offsetTop-scrollY)>innerHeight*2.5?'instant':'smooth'})};
   document.getElementById('dsearch').onclick=()=>{document.getElementById('drawer').classList.add('on');setTimeout(()=>dq.focus(),50)};
   dq.addEventListener('input',e=>buildDrawer.r(norm(e.target.value.trim())));
   document.getElementById('closeD').onclick=closeAll;
 }
 function buildCatalog(){
-  const grid=document.getElementById('cgrid');let f='all';
-  const all=Object.entries(IT).sort((a,b)=>(a[1].c===b[1].c?0:a[1].c==='antique'?-1:b[1].c==='antique'?1:0)||(a[1].cost||0)-(b[1].cost||0));
-  const render=()=>{f=document.querySelector('#fbar [aria-pressed=true]').dataset.f;const q=norm(document.getElementById('cq').value.trim());const l=all.filter(([id,x])=>(f==='all'||x.c===f)&&(!q||norm(x.n+' '+x.en).includes(q)));grid.innerHTML=l.map(([id,x])=>`<button class="ci" data-item="${id}">${iic(id,52)}<span><b>${esc(x.n)}</b><span>${x.cost?g(x.cost)+' '+T('gold'):'—'}${x.c==='antique'?' · '+T('antOne'):''}</span></span></button>`).join('')||`<p>${T('nothing')}</p>`};
-  f=document.querySelector('#fbar [aria-pressed=true]').dataset.f;buildCatalog.r=render;render();if(buildCatalog.w)return;buildCatalog.w=1;document.getElementById('cq').addEventListener('input',()=>buildCatalog.r());
+  const grid=document.getElementById('cgrid');
+  const gw=id=>WR&&WR.i[id];
+  const ord=(a,b)=>{const c=x=>x[1].cost||0;if(ST.sort==='wr')return (gw(b[0])?.[0]??-1)-(gw(a[0])?.[0]??-1)||c(a)-c(b);if(ST.sort==='pick')return (gw(b[0])?.[2]??-1)-(gw(a[0])?.[2]??-1)||c(a)-c(b);return c(a)-c(b)};
+  const card=([id,x])=>{const v=x.r&&x.r.v&&x.r.v[0]||[];const w=gw(id);
+    const us=HE.filter(h=>h.ant.includes(id)).sort((a,b)=>(iWR(b.id,id)?.[0]??-1)-(iWR(a.id,id)?.[0]??-1)||a.n.localeCompare(b.n));
+    return `<div class="ac"><button class="top" data-item="${id}">${iic(id,66)}<span><b>${esc(x.n)}</b><span class="gold">${g(x.cost)} ${T('gold')}</span></span>${w?`<span class="big2 ${cls(w[0],WR.base)}">${pct(w[0])}<small>${T('wrT')}</small></span>`:'<span></span>'}</button>
+    ${v.length?`<div class="sub2">${T('components')}</div><div class="rcp">${v.map(c=>`<button data-item="${c}" aria-label="${esc(IT[c]?.n||c)}">${iic(c,36)}</button>`).join('<span>+</span>')}${x.r&&x.r.cost?`<span>+ ${T('recipe')} ${g(x.r.cost)}</span>`:''}</div>`:''}
+    <div class="sub2">${T('whoBuilds')} · ${us.length}</div><div class="hs">${us.map(h=>`<a href="#h-${h.id}" style="--c:${AT[h.a][2]}" title="${esc(h.n)}" aria-label="${esc(h.n)}">${ic(h.ic,50,28)}${wrB(h.id,id)}</a>`).join('')||`<span style="color:var(--mut);font-size:13px">${T('none')}</span>`}</div></div>`};
+  const render=()=>{const f=document.querySelector('#fbar [aria-pressed=true]').dataset.f;const q=norm(document.getElementById('cq').value.trim());
+    const l=Object.entries(IT).filter(([id,x])=>(f==='all'||x.c===f)&&(!q||norm(x.n+' '+x.en).includes(q))).sort(ord);
+    if(!l.length){grid.className='cgrid';grid.innerHTML=`<p>${T('nothing')}</p>`;return}
+    if(f==='antique'){grid.className='acg';grid.innerHTML=l.map(card).join('');return}
+    grid.className='cgrid';grid.innerHTML=l.map(([id,x])=>{const w=gw(id);return `<button class="ci" data-item="${id}"><span style="position:relative;line-height:0">${iic(id,52)}${w?`<i class="wr">${pct(w[0])}</i>`:''}</span><span><b>${esc(x.n)}</b><span>${x.cost?g(x.cost)+' '+T('gold'):'—'}${x.c==='antique'?' · '+T('antOne'):''}</span></span></button>`}).join('')};
+  buildCatalog.r=render;render();if(buildCatalog.w)return;buildCatalog.w=1;document.getElementById('cq').addEventListener('input',()=>buildCatalog.r());
   document.getElementById('fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;document.querySelectorAll('#fbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));buildCatalog.r()});
 }
 
@@ -580,12 +775,48 @@ function tabFX(id,btn,pane,box){const f=FX[id]||['spark',['#f2b330','#fff','#c81
 
 let curId=null;
 
+// ===== painel lateral: winrate, ordem e modo =====
+function renderSide(){const P=document.getElementById('span');if(!P||!HE.length)return;
+ const seg=(k,o)=>`<div class="seg" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(ST[k])===String(v)}">${l}</button>`).join('')}</div>`;
+ const loc={pt:'pt-BR',en:'en-US',es:'es-ES'}[L];
+ const rk=WR?HE.filter(h=>hWR(h.id)?.wr!=null).sort((a,b)=>hWR(b.id).wr-hWR(a.id).wr).map((h,i)=>{const x=hWR(h.id);return `<a href="#h-${h.id}" style="--c:${AT[h.a][2]}"><i>${i+1}</i>${ic(h.ic,40,22)}<span class="n">${esc(h.n)}</span><b class="${cls(x.wr,WR.base)}">${pct(x.wr)}</b></a>`}).join(''):'';
+ P.innerHTML=`<h4>${T('settings')}</h4><p class="hsub">${T('setSub')}</p>
+ <div class="grp"><div class="lbl">📊 ${T('wrShow')}</div>${seg('wr',[[true,T('on')],[false,T('off')]])}</div>
+ <div class="grp"><div class="lbl">↕ ${T('sortBy')}</div>${seg('sort',[['price',T('sPrice')],['wr',T('sWr')],['pick',T('sPick')]])}</div>
+ <div class="grp"><div class="lbl">🎚 ${T('diff')}</div><div class="dchip">🔒 ${T('allDiff')} <span>${T('diffOnly')}</span></div><p class="note2">${T('diffNote')}</p></div>
+ <div class="grp"><div class="lbl">🎬 ${T('mode')}</div>${seg('mode',[['cine',T('mCine')],['fast',T('mFast')]])}</div>
+ <div class="grp"><div class="lbl">🏆 ${T('rank')}</div>${WR?`<div class="rk">${rk}</div><p class="note2">${T('runs',g(WR.runs))} · ${T('avg')} ${pct(WR.base)}<br>${WR.own?T('ownSrc',g(WR.own.runs))+'<br>':''}${T('upd')}: ${new Date(WR.at).toLocaleString(loc,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>${T('src')}</p>`:`<p class="note2"><span class="spin"></span>${T('wrLoading')}</p>`}</div>`;
+ document.getElementById('svt').textContent=T('settings');document.getElementById('side').setAttribute('aria-label',T('settings'));
+ const tg=document.getElementById('stog');tg.setAttribute('aria-label',T(tg.getAttribute('aria-expanded')==='true'?'closeS':'openS'))}
+{const S=document.getElementById('side'),tg=document.getElementById('stog');
+ const open=o=>{S.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);tg.setAttribute('aria-label',T(o?'closeS':'openS'));ST.side=o;saveST()};
+ tg.addEventListener('click',()=>open(!S.classList.contains('open')));if(ST.side&&innerWidth>900)open(true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('open'))open(false)});
+ const P=document.getElementById('span');
+ P.addEventListener('click',e=>{const b=e.target.closest('.seg[data-k] [data-v]');
+  if(!b){if(e.target.closest('.rk a')&&innerWidth<=900)open(false);return}
+  const k=b.parentElement.dataset.k,v=b.dataset.v==='true'?true:b.dataset.v==='false'?false:b.dataset.v;if(ST[k]===v)return;
+  const a=snap();ST[k]=v;saveST();
+  if(k==='wr')document.body.classList.toggle('nowr',!v);
+  if(k==='sort'){refreshBD();buildCatalog.r&&buildCatalog.r()}
+  if(k==='mode')document.body.classList.toggle('quick',v==='fast');
+  renderSide();const H=document.documentElement;H.style.scrollBehavior='auto';restore(a);requestAnimationFrame(()=>{restore(a);H.style.scrollBehavior='';setupScroll.f&&setupScroll.f()})});}
+
+// ===== botão Iniciar: cortina abre e mostra o mural de heróis =====
+{const C=document.getElementById('curtain'),Lu=document.getElementById('lineup');
+ const toLine=()=>{window.scrollTo({top:Lu.offsetTop,behavior:'instant'});Lu.classList.add('show')};
+ document.getElementById('istart').addEventListener('click',()=>{
+  if(RM){toLine();return}
+  C.classList.add('run');requestAnimationFrame(()=>requestAnimationFrame(()=>C.classList.add('closed')));
+  setTimeout(()=>{toLine();setTimeout(()=>{C.classList.remove('closed');setTimeout(()=>C.classList.remove('run'),1250)},450)},760)});
+ document.getElementById('lcat').addEventListener('click',()=>{const c=document.getElementById('cat');window.scrollTo({top:c.offsetTop,behavior:'instant'})});}
+
 // ===== tooltip de itens =====
 {const tip=document.getElementById('tip');let curEl=null;
  const fx=d=>{if(!d)return '';const parts=d.split(/(?=<b>)/);const eff=parts.filter(p=>/^<b>/.test(p));return (eff.length?eff.join(''):d)};
  const pos=(x,y)=>{const w=tip.offsetWidth,h=tip.offsetHeight;let L=x-w/2,Tp=y-h-16;if(L+w>innerWidth-8)L=innerWidth-8-w;if(L<8)L=8;if(Tp<8)Tp=y+20;if(Tp+h>innerHeight-8)Tp=Math.max(8,innerHeight-8-h);tip.style.left=L+'px';tip.style.top=Tp+'px'};
  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-item]');if(!el||el===curEl)return;curEl=el;const it=IT[el.dataset.item];if(!it){tip.classList.remove('on');return}
-  const d=fx(it.d);tip.innerHTML=`<div class="th">${iic(el.dataset.item,44)}<div><b>${esc(it.n)}</b><small>${it.cost?g(it.cost)+' '+T('gold'):''}</small></div></div><div class="td">${d||`<span class="none">${esc(T('noEffect'))}</span>`}</div>`;tip.classList.add('on');pos(e.clientX,e.clientY)});
+  const d=fx(it.d);tip.innerHTML=`<div class="th">${iic(el.dataset.item,44)}<div><b>${esc(it.n)}</b><small>${it.cost?g(it.cost)+' '+T('gold'):''}</small></div></div><div class="td">${d||`<span class="none">${esc(T('noEffect'))}</span>`}</div>${(()=>{const sh=el.closest('[data-sheet]'),hs=el.closest('.hs a');const hid=sh?sh.dataset.sheet:null;const iid=el.dataset.item;if(hid){const x=iWR(hid,iid),hn=HE.find(h=>h.id===hid)?.n;if(x)return `<div class="tw">${T('wrWith')} ${esc(hn)}: <b class="${cls(x[0],hWR(hid)?.wr)}">${pct(x[0])}</b> · ${T('pickT')} ${pct(x[1])} ${T('ofGames')}</div>`;const gl=WR&&WR.i[iid];return gl?`<div class="tw">${T('genT')}: <b>${pct(gl[0])}</b> · ${g(gl[2])} ${T('games')}</div>`:''}const w=WR&&WR.i[iid];return w?`<div class="tw">${T('wrT')}: <b class="${cls(w[0],WR.base)}">${pct(w[0])}</b> · ${g(w[2])} ${T('games')}</div>`:''})()}`;tip.classList.add('on');pos(e.clientX,e.clientY)});
  document.addEventListener('pointermove',e=>{if(curEl)pos(e.clientX,e.clientY)},{passive:true});
  document.addEventListener('pointerout',e=>{if(!curEl)return;const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-item]');if(to===curEl)return;curEl=null;tip.classList.remove('on')});
  addEventListener('scroll',()=>{if(curEl){curEl=null;tip.classList.remove('on')}},{passive:true});
@@ -634,21 +865,23 @@ function setupScroll(){
     // abertura: texto-máscara que se abre
     const p=clamp(y/(intro.offsetHeight-vh));
     if(!RM){it.style.transform=`scale(${1+Math.pow(clamp(p/.55),2.2)*38})`;ib.style.transform=`scale(${1.25-.25*clamp(p/.6)})`}
+    {const sb=document.getElementById('istart');const o=1-clamp(p/.12);sb.style.opacity=o;sb.style.pointerEvents=o<.2?'none':''}
+    {const lr=document.getElementById('lineup').getBoundingClientRect();document.body.classList.toggle('nodock',lr.bottom>vh*.3);if(lr.top<vh*.85)document.getElementById('lineup').classList.add('show')}
     im.style.opacity=1-clamp((p-.35)/.2);io.style.opacity=clamp((p-.55)/.2);io.style.transform=`translateY(${(1-clamp((p-.55)/.2))*30}px)`;ih.style.opacity=1-clamp(p/.1);
     for(const s of vis){const r=s.getBoundingClientRect();
       if(s.classList.contains('veil')){const v=clamp((vh-r.top)/(vh+r.height));if(!RM){s.querySelectorAll('.sm').forEach(m=>m.style.transform=`translateX(${(v-.5)*18*m.dataset.dx}%) scale(${1+v*.15})`);}continue}
       const q=clamp(-r.top/(s.offsetHeight-vh));
       if(s.classList.contains('chap')){s.classList.toggle('on',r.top<vh*.4);if(!RM){s.querySelector('.bgimg').style.transform=`scale(${1+q*.12}) translateY(${q*-3}%)`;const h2=s.querySelector('h2');h2.style.transform=`translateX(${(1-clamp((vh-r.top)/vh))*-12}vw) scale(${1+q*.08})`;h2.style.opacity=1-clamp((q-.75)/.25)}}
-      else{const enter=clamp((vh-r.top)/vh);const st=s.querySelector('.stage');
-        if(!RM){st.querySelector('.render').style.transform=`translateX(${(1-enter)*30}vw) scale(${.86+enter*.14+q*.08})`;st.querySelector('.big').style.transform=`translateX(${(1-enter)*14-Math.max(0,q-.3)/.7*45}vw)`;st.querySelector('.name').style.transform=`translateY(${(1-enter)*60-q*80}px)`}
-        const rv=st.querySelector('.render');rv.style.opacity=enter;if(rv.tagName==='VIDEO'&&rv.duration&&!rv.seeking){const t=((enter*.35+q*.65)*rv.duration*1.6)%rv.duration;if(RM){}else if(Math.abs(rv.currentTime-t)>.03)rv.currentTime=t}const nm=st.querySelector('.name'),shTop=s.querySelector('.sheet .in').getBoundingClientRect().top,nb=nm.offsetTop+nm.offsetHeight;nm.style.opacity=clamp(enter*1.4-.2)*clamp((shTop-nb)/160);
+      else{const st=s.querySelector('.stage'),sr=st.getBoundingClientRect();const enter=clamp((vh-sr.top)/(vh*.8)),sp=clamp((vh-sr.top)/(vh+sr.height));
+        if(!RM){st.querySelector('.render').style.transform=`translateX(${(1-enter)*18}vw) scale(${.9+enter*.1})`;st.querySelector('.big').style.transform=`translateX(${(.5-sp)*16}vw)`;st.querySelector('.name').style.transform=`translateY(${(1-enter)*40}px)`}
+        const rv=st.querySelector('.render');rv.style.opacity=clamp(enter*1.2);if(rv.tagName==='VIDEO'&&rv.duration&&!rv.seeking&&!RM&&sr.bottom>0&&sr.top<vh){const t=(sp*rv.duration*1.3)%rv.duration;if(Math.abs(rv.currentTime-t)>.03)rv.currentTime=t}
+        st.querySelector('.name').style.opacity=clamp(enter*1.4-.2);
         if(r.top<vh*.5&&r.bottom>vh*.5)setCur(s.dataset.id)}}
     if(y<intro.offsetHeight-vh)setCur(null);const cat=document.getElementById('cat');if(cat.getBoundingClientRect().top<vh*.5)setCur(null);document.getElementById('dname').style.visibility=curId||y<vh*3?'visible':'hidden'}
-  function setCur(id){if(id===curId)return;curId=id;const h=HE.find(x=>x.id===id);const dn=document.getElementById('dname');dn.textContent=h?h.n:T('pick');document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}})}
+  function setCur(id){if(id===curId)return;curId=id;setHash(id);const h=HE.find(x=>x.id===id);document.getElementById('side').style.setProperty('--sc',h?AT[h.a][2]:'var(--gold)');const dn=document.getElementById('dname');dn.textContent=h?h.n:T('pick');document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}})}
   setupScroll.f=frame;frame();
   if(setupScroll.w)return;setupScroll.w=1;
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>setupScroll.f())}},{passive:true});addEventListener('resize',()=>setupScroll.f());
-  if(location.hash.startsWith('#h-'))setTimeout(()=>go(location.hash.slice(3)),300);
 }
 }
 </script>
