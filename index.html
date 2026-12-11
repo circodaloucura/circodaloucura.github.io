@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Circo da Loucura: heróis e builds do Midway of Madness (Dota 2)</title>
+<link rel="alternate" hreflang="pt-BR" href="https://circodaloucura.github.io/">
+<link rel="alternate" hreflang="en" href="https://circodaloucura.github.io/">
+<link rel="alternate" hreflang="es" href="https://circodaloucura.github.io/">
 <meta name="description" content="Guia completo do Midway of Madness (Circo da Loucura) do Dota 2 em português: os 31 heróis por atributo, antiguidades e receitas, itens, habilidades alteradas no evento, Lembranças e Aprimoramentos.">
 <meta name="keywords" content="Dota 2, Midway of Madness, Circo da Loucura, Dark Carnival, antiguidades, receitas, Lembranças, Aprimoramentos, builds, heróis">
 <meta name="robots" content="index,follow">
@@ -61,13 +64,13 @@ button{font:inherit;color:inherit}
 <section id="intro" aria-label="Abertura">
  <div class="stage">
   <div class="bgimg" id="ibg"></div>
-  <div class="mask" id="imask"><h1 class="disp" id="ititle">Circo<br>da Loucura</h1></div>
+  <div class="mask" id="imask"><h1 class="disp" id="ititle" data-t="title">Circo<br>da Loucura</h1></div>
   <div class="over" id="iover">
-   <h2 class="disp">O picadeiro está aberto</h2>
-   <p>Os 31 heróis do Midway of Madness, separados por atributo e em ordem alfabética. Para cada um: as habilidades e o que mudou no evento, as antiguidades e os itens que ele pode construir, e as Lembranças e os Aprimoramentos que pode tirar.</p>
-   <div class="kpis"><div><b>31</b>heróis</div><div><b>28</b>antiguidades</div><div><b>199</b>itens no total</div><div><b>186</b>Lembranças</div></div>
+   <h2 class="disp" data-t="open">O picadeiro está aberto</h2>
+   <p data-t="introP">Os 31 heróis do Midway of Madness, separados por atributo e em ordem alfabética. Para cada um: as habilidades e o que mudou no evento, as antiguidades e os itens que ele pode construir, e as Lembranças e os Aprimoramentos que pode tirar.</p>
+   <div class="kpis"><div><b>31</b><span data-t="kHeroes">heróis</span></div><div><b>28</b><span data-t="kAnt">antiguidades</span></div><div><b>199</b><span data-t="kItems">itens no total</span></div><div><b>186</b><span data-t="kSou">Lembranças</span></div></div>
   </div>
-  <div class="hint" id="ihint">Role para entrar</div>
+  <div class="hint" id="ihint" data-t="hint">Role para entrar</div>
  </div>
 </section>
 
@@ -92,7 +95,7 @@ button{font:inherit;color:inherit}
 .hero .stage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
 .hero .bgimg{position:absolute;inset:-4%;background:center/cover;opacity:.35;filter:saturate(.8) blur(2px)}
 .hero .glow{position:absolute;right:-10vw;top:5vh;width:80vh;height:80vh;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%);filter:blur(30px);opacity:.75}
-.hero .big{position:absolute;left:-1vw;bottom:6vh;font-size:clamp(70px,15vw,260px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 70%,transparent);opacity:.5;will-change:transform}
+.hero .big{position:absolute;left:4vw;bottom:6vh;font-size:clamp(70px,15vw,260px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 70%,transparent);opacity:.5;will-change:transform}
 .hero .render{position:absolute;right:max(2vw,0px);bottom:0;height:min(96vh,120vw);aspect-ratio:1;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
 .hero .name{position:absolute;left:max(5vw,16px);top:16vh;max-width:min(560px,60vw);will-change:transform,opacity}
 .hero .name .tagl{display:inline-flex;align-items:center;gap:8px;font:700 16px "Barlow Condensed";color:var(--c);background:rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);padding:4px 12px;border-radius:999px}
@@ -169,12 +172,12 @@ footer{padding:40px max(5vw,16px) 120px;color:var(--mut);font-size:14px;border-t
 footer a{color:var(--gold)}
 </style>
 <section id="cat" aria-labelledby="cath"><div class="in">
- <h2 class="disp" id="cath">Catálogo completo</h2>
- <p>Todos os itens da loja do modo: antiguidades, itens comuns e especiais. Toque em qualquer um para ver a receita, o efeito e quais heróis podem tê-lo.</p>
- <div class="fbar" id="fbar"><button data-f="all" aria-pressed="true">Todos</button><button data-f="antique" aria-pressed="false">Antiguidades</button><button data-f="normal" aria-pressed="false">Itens comuns</button><button data-f="special" aria-pressed="false">Especiais</button><input id="cq" type="search" placeholder="Buscar item…" aria-label="Buscar item"></div>
+ <h2 class="disp" id="cath" data-t="cat">Catálogo completo</h2>
+ <p data-t="catP">Todos os itens da loja do modo: antiguidades, itens comuns e especiais. Toque em qualquer um para ver a receita, o efeito e quais heróis podem tê-lo.</p>
+ <div class="fbar" id="fbar"><button data-f="all" aria-pressed="true" data-t="fAll">Todos</button><button data-f="antique" aria-pressed="false" data-t="fAnt">Antiguidades</button><button data-f="normal" aria-pressed="false" data-t="fNorm">Itens comuns</button><button data-f="special" aria-pressed="false" data-t="fSpec">Especiais</button><input id="cq" type="search" placeholder="Buscar item…" aria-label="Buscar item" data-tp="searchItem"></div>
  <div class="cgrid" id="cgrid"><p>Carregando…</p></div>
 </div></section>
-<footer>Dados do jogo extraídos do <a href="https://midwaywiki.com/pt/heroes">MidwayWiki</a> (arquivos do evento Dark Carnival, Ato 2). Artes e ícones dos heróis e itens: Valve. Cenários de fundo gerados com GPT Image. Página feita para consulta; valores podem mudar com atualizações do evento.</footer>
+<footer data-t="footer">Dados do jogo extraídos do <a href="https://midwaywiki.com/pt/heroes">MidwayWiki</a> (arquivos do evento Dark Carnival, Ato 2). Artes e ícones dos heróis e itens: Valve. Cenários de fundo gerados com GPT Image. Página feita para consulta; valores podem mudar com atualizações do evento.</footer>
 
 <style>
 .fab{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;width:min(420px,calc(100vw - 24px));align-items:center;gap:10px;background:rgba(14,9,9,.88);backdrop-filter:blur(12px);border:1px solid rgba(242,179,48,.45);border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:calc(100vw - 24px)}
@@ -231,9 +234,6 @@ footer a{color:var(--gold)}
 </defs></svg>
 <canvas id="fxc"></canvas>
 <style>
-body:not(.compact) .fab{display:none}
-body.compact .dock{display:none}
-body:not(.compact) .mode{display:none}
 .dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 16px);display:flex;flex-direction:column;align-items:center;gap:6px}
 .dname{font:800 17px "Barlow Condensed";letter-spacing:.02em;color:var(--ink);background:rgba(14,9,9,.85);border:1px solid var(--line);border-radius:999px;padding:3px 14px;text-shadow:0 2px 10px #000;min-width:140px;text-align:center}
 .drow{display:flex;align-items:center;gap:6px;background:rgba(14,9,9,.88);backdrop-filter:blur(12px);border:1px solid rgba(242,179,48,.4);border-radius:18px;padding:6px 8px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:100%}
@@ -253,20 +253,68 @@ body:not(.compact) .mode{display:none}
 @media(max-width:700px){.mode{bottom:auto;top:12px}}
 </style>
 <div class="prog" id="prog"></div>
-<nav class="fab" aria-label="Escolher herói"><button class="nav" id="prev" aria-label="Herói anterior">‹</button><span class="cur" id="cur"><span class="t">Escolha um herói</span></span><button class="open" id="openD">Heróis</button><button class="nav" id="next" aria-label="Próximo herói">›</button></nav>
-<nav class="dock" id="dock" aria-label="Todos os heróis"><div class="dname" id="dname">Escolha um herói</div><div class="drow"><div class="dscroll" id="dscroll"></div><button class="dbtn" id="dsearch" aria-label="Buscar herói" title="Buscar">⌕</button><button class="dbtn" id="dmode" aria-label="Usar menu compacto" title="Menu compacto">▭</button></div></nav>
-<button class="mode" id="mode" aria-label="Trocar tipo de menu" title="Trocar tipo de menu">▤</button>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Heróis"><div class="in"><div class="top"><h2 class="disp">Escolha seu herói</h2><button class="x" id="closeD">Fechar</button></div><input id="dq" type="search" placeholder="Buscar herói, habilidade, antiguidade ou Lembrança…" aria-label="Buscar"><div class="cols" id="dcols"></div></div></div>
+<style>
+.tip{position:fixed;z-index:60;left:0;top:0;width:min(360px,calc(100vw - 24px));background:rgba(20,13,14,.97);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .12s,transform .12s;font-size:14px;line-height:1.5}
+.tip.on{opacity:1;transform:none}
+.tip .th{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.tip .th b{display:block;font:700 18px/1.1 "Barlow Condensed"}
+.tip .th small{color:var(--gold);font-weight:600}
+.tip .td{color:#e8dbd2}
+.tip .td b{color:var(--ink)}
+.tip .td em{font-style:normal;color:var(--gold)}
+.tip .none{color:var(--mut)}
+@media (hover:none){.tip{display:none}}
+</style>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<style>
+.lang{position:fixed;top:12px;right:14px;z-index:35;display:flex;gap:2px;background:rgba(14,9,9,.82);backdrop-filter:blur(10px);border:1px solid rgba(242,179,48,.4);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.lang button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font:700 14px "Barlow Condensed";letter-spacing:.04em;color:var(--mut)}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#140a0a}
+.lang button:focus-visible{outline:3px solid var(--gold)}
+.lang svg{width:18px;height:12px;border-radius:2px;flex:none}
+@media(max-width:520px){.lang button span{display:none}.lang button{padding:0 9px}}
+</style>
+<div class="lang" role="group" aria-label="Idioma / Language">
+<button data-l="pt" aria-pressed="true" title="Português (Brasil)"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#229e45"/><path d="M10 1.6 18 7 10 12.4 2 7Z" fill="#f8e509"/><circle cx="10" cy="7" r="3.1" fill="#2b49a3"/></svg><span>PT-BR</span></button>
+<button data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect y="0" width="20" height="1.1"/><rect y="2.15" width="20" height="1.1"/><rect y="4.3" width="20" height="1.1"/><rect y="6.45" width="20" height="1.1"/><rect y="8.6" width="20" height="1.1"/><rect y="10.75" width="20" height="1.1"/><rect y="12.9" width="20" height="1.1"/></g><rect width="9" height="7.5" fill="#3c3b6e"/></svg><span>EN</span></button>
+<button data-l="es" aria-pressed="false" title="Español"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg><span>ES</span></button>
+</div>
+<nav class="dock" id="dock" aria-label="Todos os heróis"><div class="dname" id="dname" data-t="pick">Escolha um herói</div><div class="drow"><div class="dscroll" id="dscroll"></div><button class="dbtn" id="dsearch" aria-label="Buscar herói" title="Buscar">⌕</button></div></nav>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Heróis"><div class="in"><div class="top"><h2 class="disp" data-t="pickYour">Escolha seu herói</h2><button class="x" id="closeD" data-t="close">Fechar</button></div><input id="dq" type="search" placeholder="Buscar herói, habilidade, antiguidade ou Lembrança…" aria-label="Buscar" data-tp="searchAll"><div class="cols" id="dcols"></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
 
 <script>
 {
-const AT={str:['Força','Tenda da Força',"var(--str)"],agi:['Agilidade','Tenda da Agilidade',"var(--agi)"],int:['Inteligência','Tenda da Inteligência',"var(--int)"],uni:['Universal','Tenda Universal',"var(--uni)"]};
+
+const I18N={
+pt:{title:'Circo<br>da Loucura',open:'O picadeiro está aberto',introP:'Os 31 heróis do Midway of Madness, separados por atributo e em ordem alfabética. Para cada um: as habilidades e o que mudou no evento, as antiguidades e os itens que ele pode construir, e as Lembranças e os Aprimoramentos que pode tirar.',kHeroes:'heróis',kAnt:'antiguidades',kItems:'itens no total',kSou:'Lembranças',hint:'Role para entrar',cat:'Catálogo completo',catP:'Todos os itens da loja do modo: antiguidades, itens comuns e especiais. Toque em qualquer um para ver a receita, o efeito e quais heróis podem tê-lo.',fAll:'Todos',fAnt:'Antiguidades',fNorm:'Itens comuns',fSpec:'Especiais',searchItem:'Buscar item…',footer:'Dados do jogo extraídos do <a href="https://midwaywiki.com/pt/heroes">MidwayWiki</a> (arquivos do evento Dark Carnival, Ato 2). Artes e ícones dos heróis e itens: Valve. Cenários de fundo gerados com GPT Image. Projeto de fã, sem ligação com a Valve; valores podem mudar com atualizações do evento.',pick:'Escolha um herói',pickYour:'Escolha seu herói',close:'Fechar',searchAll:'Buscar herói, habilidade, antiguidade ou Lembrança…',
+ str:'Força',agi:'Agilidade',int:'Inteligência',uni:'Universal',tent_str:'Tenda da Força',tent_agi:'Tenda da Agilidade',tent_int:'Tenda da Inteligência',tent_uni:'Tenda Universal',heroes:'heróis',starter:'inicial',cogs:'engrenagens',abilities:'habilidades',antiques:'antiguidades',souvenirs:'Lembranças',augments:'Aprimoramentos',
+ hp:'Vida',mana:'Mana',armor:'Armadura',dmg:'Dano',ms:'Vel. mov.',range:'Alcance',melee:'Corpo a corpo',strS:'Força',agiS:'Agi.',intS:'Int.',loading:'Carregando ficha…',
+ tBuild:'O que constrói',tAb:'Habilidades',tLm:'Lembranças e Aprimoramentos',changed:'Alterada no evento',innate:'Inata',cd:'Recarga',dmgT:'Dano',MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro',talents:'Talentos',
+ antH:'Antiguidades',inPool:'no pool',gold:'de ouro',recipe:'receita',Recipe:'Receita',shop:'Itens da loja',cheap:'do mais barato ao mais caro',souH:'Lembranças',core:'principais',flex:'flexíveis',coreOne:'Principal',flexOne:'Flexível',augPoss:n=>n>1?n+' aprimoramentos possíveis':'1 aprimoramento possível',augH:'Aprimoramentos',augSub:'possíveis, valor por raridade',t1:'Comum',t2:'Incomum',t3:'Rara',t4:'Lendária',penalty:'penalidade',Ability:'Habilidade',
+ antique:'Antiguidade',normal:'Item comum',special:'Especial',alsoWith:'Também pode ser montado com:',or:'ou',buildsInto:'Entra em',canHave:'heróis podem ter',none:'Nenhum',nothing:'Nada encontrado.',antOne:'antiguidade',search:'Buscar herói',noEffect:'Este item só concede atributos, sem efeito ativo ou passivo.',fail:'Não foi possível carregar os dados.',doc:'Circo da Loucura: heróis e builds do Midway of Madness (Dota 2)'},
+en:{title:'Midway<br>of Madness',open:'The big top is open',introP:'All 31 heroes of Midway of Madness, grouped by attribute in alphabetical order. For each one: abilities and what changed in the event, the antiques and items they can build, and the Souvenirs and Augments they can roll.',kHeroes:'heroes',kAnt:'antiques',kItems:'items in total',kSou:'Souvenirs',hint:'Scroll to enter',cat:'Full catalog',catP:'Every shop item in the mode: antiques, common and special items. Tap any of them to see the recipe, the effect and which heroes can get it.',fAll:'All',fAnt:'Antiques',fNorm:'Common items',fSpec:'Special',searchItem:'Search item…',footer:'Game data extracted from <a href="https://midwaywiki.com/heroes">MidwayWiki</a> (Dark Carnival Act 2 event files). Hero and item art and icons: Valve. Background scenes generated with GPT Image. Fan project, not affiliated with Valve; values may change with event updates.',pick:'Choose a hero',pickYour:'Choose your hero',close:'Close',searchAll:'Search hero, ability, antique or Souvenir…',
+ str:'Strength',agi:'Agility',int:'Intelligence',uni:'Universal',tent_str:'Strength Tent',tent_agi:'Agility Tent',tent_int:'Intelligence Tent',tent_uni:'Universal Tent',heroes:'heroes',starter:'starter',cogs:'cogs',abilities:'abilities',antiques:'antiques',souvenirs:'Souvenirs',augments:'Augments',
+ hp:'Health',mana:'Mana',armor:'Armor',dmg:'Damage',ms:'Move speed',range:'Range',melee:'Melee',strS:'Strength',agiS:'Agi.',intS:'Int.',loading:'Loading…',
+ tBuild:'What it builds',tAb:'Abilities',tLm:'Souvenirs & Augments',changed:'Changed in event',innate:'Innate',cd:'Cooldown',dmgT:'Damage',MAGICAL:'magical',PHYSICAL:'physical',PURE:'pure',talents:'Talents',
+ antH:'Antiques',inPool:'in pool',gold:'gold',recipe:'recipe',Recipe:'Recipe',shop:'Shop items',cheap:'cheapest to most expensive',souH:'Souvenirs',core:'core',flex:'flex',coreOne:'Core',flexOne:'Flex',augPoss:n=>n>1?n+' possible augments':'1 possible augment',augH:'Augments',augSub:'possible, value by rarity',t1:'Common',t2:'Uncommon',t3:'Rare',t4:'Legendary',penalty:'penalty',Ability:'Ability',
+ antique:'Antique',normal:'Common item',special:'Special',alsoWith:'Can also be built with:',or:'or',buildsInto:'Builds into',canHave:'heroes can get it',none:'None',nothing:'Nothing found.',antOne:'antique',search:'Search hero',noEffect:'This item only grants stats, with no active or passive effect.',fail:'Could not load the data.',doc:'Midway of Madness: heroes and builds (Dota 2)'},
+es:{title:'Circo<br>de la Locura',open:'La carpa está abierta',introP:'Los 31 héroes de Midway of Madness, agrupados por atributo y en orden alfabético. Para cada uno: las habilidades y lo que cambió en el evento, las antigüedades y los objetos que puede construir, y los Recuerdos y las Mejoras que puede obtener.',kHeroes:'héroes',kAnt:'antigüedades',kItems:'objetos en total',kSou:'Recuerdos',hint:'Desplázate para entrar',cat:'Catálogo completo',catP:'Todos los objetos de la tienda del modo: antigüedades, objetos comunes y especiales. Toca cualquiera para ver la receta, el efecto y qué héroes pueden obtenerlo.',fAll:'Todos',fAnt:'Antigüedades',fNorm:'Objetos comunes',fSpec:'Especiales',searchItem:'Buscar objeto…',footer:'Datos del juego extraídos de <a href="https://midwaywiki.com/es/heroes">MidwayWiki</a> (archivos del evento Dark Carnival, Acto 2). Arte e iconos de héroes y objetos: Valve. Escenarios de fondo generados con GPT Image. Proyecto de fans, sin relación con Valve; los valores pueden cambiar con las actualizaciones del evento.',pick:'Elige un héroe',pickYour:'Elige tu héroe',close:'Cerrar',searchAll:'Buscar héroe, habilidad, antigüedad o Recuerdo…',
+ str:'Fuerza',agi:'Agilidad',int:'Inteligencia',uni:'Universal',tent_str:'Carpa de la Fuerza',tent_agi:'Carpa de la Agilidad',tent_int:'Carpa de la Inteligencia',tent_uni:'Carpa Universal',heroes:'héroes',starter:'inicial',cogs:'engranajes',abilities:'habilidades',antiques:'antigüedades',souvenirs:'Recuerdos',augments:'Mejoras',
+ hp:'Vida',mana:'Maná',armor:'Armadura',dmg:'Daño',ms:'Vel. mov.',range:'Alcance',melee:'Cuerpo a cuerpo',strS:'Fuerza',agiS:'Agi.',intS:'Int.',loading:'Cargando…',
+ tBuild:'Qué construye',tAb:'Habilidades',tLm:'Recuerdos y Mejoras',changed:'Cambiada en el evento',innate:'Innata',cd:'Enfriamiento',dmgT:'Daño',MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro',talents:'Talentos',
+ antH:'Antigüedades',inPool:'en el pool',gold:'de oro',recipe:'receta',Recipe:'Receta',shop:'Objetos de la tienda',cheap:'del más barato al más caro',souH:'Recuerdos',core:'principales',flex:'flexibles',coreOne:'Principal',flexOne:'Flexible',augPoss:n=>n>1?n+' mejoras posibles':'1 mejora posible',augH:'Mejoras',augSub:'posibles, valor por rareza',t1:'Común',t2:'Poco común',t3:'Rara',t4:'Legendaria',penalty:'penalización',Ability:'Habilidad',
+ antique:'Antigüedad',normal:'Objeto común',special:'Especial',alsoWith:'También se puede construir con:',or:'o',buildsInto:'Se usa en',canHave:'héroes pueden obtenerlo',none:'Ninguno',nothing:'No se encontró nada.',antOne:'antigüedad',search:'Buscar héroe',noEffect:'Este objeto solo otorga atributos, sin efecto activo ni pasivo.',fail:'No se pudieron cargar los datos.',doc:'Circo de la Locura: héroes y builds de Midway of Madness (Dota 2)'}};
+let L=(()=>{try{const s=localStorage.getItem('mm-lang');if(s&&I18N[s])return s}catch(e){}const n=(navigator.language||'pt').slice(0,2);return n==='es'?'es':n==='en'?'en':'pt'})();
+const T=(k,...a)=>{const v=I18N[L][k]??I18N.pt[k]??k;return typeof v==='function'?v(...a):v};
+const ATC={str:'var(--str)',agi:'var(--agi)',int:'var(--int)',uni:'var(--uni)'};
+const AT=new Proxy({},{get:(o,a)=>[T(a),T('tent_'+a),ATC[a]]});
 const AORD=['str','agi','int','uni'];
-const POOL={Ability:'Habilidade',Scepter:"Aghanim's Scepter",Shard:"Aghanim's Shard",Item:'Item'};
+const POOL={get Ability(){return T('Ability')},Scepter:"Aghanim's Scepter",Shard:"Aghanim's Shard",Item:'Item'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const g=n=>Number(n).toLocaleString('pt-BR');
+const g=n=>Number(n).toLocaleString({pt:'pt-BR',en:'en-US',es:'es-ES'}[L]);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NOV=['keeper_of_the_light'];const VID=(()=>{const v=document.createElement('video');const ua=navigator.userAgent;const safari=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua);return !safari&&!!v.canPlayType('video/webm; codecs="vp9"')})();
 let D,SP,HE=[],IT={};
@@ -276,7 +324,12 @@ function ic(code,w,h){ if(!code)return `<span class="s" style="width:${w}px;heig
   return `<span class="s" style="width:${W}px;height:${H}px;background-image:url(${SHEET[k]});background-size:${cols*cw*sx}px ${rows*ch*sy}px;background-position:${-(i%cols)*cw*sx}px ${-Math.floor(i/cols)*ch*sy}px" aria-hidden="true"></span>`}
 const iic=(id,w)=>ic(IT[id]?.ic,w||48,(w||48)*64/88);
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;build()}).catch(()=>{document.getElementById('world').innerHTML='<p style="padding:40px">Não foi possível carregar os dados.</p>'});
+const CACHE={};
+function applyStatic(){document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[L];document.title=T('doc');document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
+function load(l,keep){L=l;try{localStorage.setItem('mm-lang',l)}catch(e){}applyStatic();const done=d=>{D=d;SP=d.sp;IT=d.items;HE=d.heroes;const back=keep&&curId;build();if(back){curId=null;const el=document.getElementById('h-'+back);if(el){fillAll();window.scrollTo({top:el.offsetTop+innerHeight*.15,behavior:'auto'})}}else if(keep)window.scrollTo(0,keep.y)};
+  if(CACHE[l])return done(CACHE[l]);fetch('data.'+l+'.json').then(r=>r.json()).then(d=>{CACHE[l]=d;done(d)}).catch(()=>{document.getElementById('world').innerHTML='<p style="padding:40px">'+T('fail')+'</p>'})}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==L)load(b.dataset.l,{y:scrollY})});
+load(L);
 
 function build(){
   const W=document.getElementById('world');let html='';
@@ -285,11 +338,11 @@ function build(){
   for(const a of AORD){
     const hs=HE.filter(h=>h.a===a);
     if(a!=='str')html+=veil('Próxima tenda: '+AT[a][0],AT[a][2],HUE[a]);
-    html+=`<section class="chap" id="chap-${a}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="shade"></div><div class="txt"><div class="eyebrow">${hs.length} heróis · ${esc(AT[a][1])}</div><h2 class="disp">${esc(AT[a][0])}</h2><div class="roster">${hs.map((h,i)=>`<a href="#h-${h.id}" style="transition-delay:${i*50}ms">${ic(h.ic,64,36)}${esc(h.n)}</a>`).join('')}</div></div></div></section>`;
+    html+=`<section class="chap" id="chap-${a}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="shade"></div><div class="txt"><div class="eyebrow">${hs.length} ${T('heroes')} · ${esc(AT[a][1])}</div><h2 class="disp">${esc(AT[a][0])}</h2><div class="roster">${hs.map((h,i)=>`<a href="#h-${h.id}" style="transition-delay:${i*50}ms">${ic(h.ic,64,36)}${esc(h.n)}</a>`).join('')}</div></div></div></section>`;
     hs.forEach((h,hi)=>{
       const b=h.b;
       html+=veil((hi?'Próximo: ':'Primeiro: ')+h.n,AT[a][2],HUE[a]);
-      html+=`<section class="hero" id="h-${h.id}" data-id="${h.id}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="glow"></div><div class="big disp">${esc(h.n)}</div>${VID&&!NOV.includes(h.id)?`<video class="render" muted playsinline preload="none" poster="r/${h.id}.webp" data-src="v/${h.id}.webm" aria-hidden="true"></video>`:`<img class="render" src="r/${h.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}<div class="name"><span class="tagl">${esc(AT[a][0])}${h.starter?' · inicial':h.cogs?` · ${g(h.cogs)} engrenagens`:''}</span><h3 class="disp">${esc(h.n)}</h3><p>${h.ab.filter(x=>!x.inn).length} habilidades · ${h.ant.length} antiguidades · ${h.sou.length} Lembranças · ${h.aff.length} Aprimoramentos</p><div class="stats"><div><b>${b.hp}</b>Vida</div><div><b>${b.mana}</b>Mana</div><div><b>${b.armor}</b>Armadura</div><div><b>${b.damage_min}–${b.damage_max}</b>Dano</div><div><b>${b.move_speed}</b>Vel. mov.</div><div><b>${b.attack_range}</b>${b.is_ranged?'Alcance':'Corpo a corpo'}</div><div><b>${b.str}+${b.str_gain}</b>Força</div><div><b>${b.agi}+${b.agi_gain}</b>Agi. · <b style="display:inline;font-size:inherit">${b.int}+${b.int_gain}</b> Int.</div></div></div></div><div class="sheet"><div class="in" data-sheet="${h.id}"><p style="color:var(--mut)">Carregando ficha…</p></div></div></section>`;
+      html+=`<section class="hero" id="h-${h.id}" data-id="${h.id}" style="--c:${AT[a][2]}"><div class="stage"><div class="bgimg" style="background-image:url(bg/${a}.webp)"></div><div class="glow"></div><div class="big disp">${esc(h.n)}</div>${VID&&!NOV.includes(h.id)?`<video class="render" muted playsinline preload="none" poster="r/${h.id}.webp" data-src="v/${h.id}.webm" aria-hidden="true"></video>`:`<img class="render" src="r/${h.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`}<div class="name"><span class="tagl">${esc(AT[a][0])}${h.starter?' · '+T('starter'):h.cogs?` · ${g(h.cogs)} ${T('cogs')}`:''}</span><h3 class="disp">${esc(h.n)}</h3><p>${h.ab.filter(x=>!x.inn).length} ${T('abilities')} · ${h.ant.length} ${T('antiques')} · ${h.sou.length} ${T('souvenirs')} · ${h.aff.length} ${T('augments')}</p><div class="stats"><div><b>${b.hp}</b>${T('hp')}</div><div><b>${b.mana}</b>${T('mana')}</div><div><b>${b.armor}</b>${T('armor')}</div><div><b>${b.damage_min}–${b.damage_max}</b>${T('dmg')}</div><div><b>${b.move_speed}</b>${T('ms')}</div><div><b>${b.attack_range}</b>${b.is_ranged?T('range'):T('melee')}</div><div><b>${b.str}+${b.str_gain}</b>${T('strS')}</div><div><b>${b.agi}+${b.agi_gain}</b>${T('agiS')} · <b style="display:inline;font-size:inherit">${b.int}+${b.int_gain}</b> ${T('intS')}</div></div></div></div><div class="sheet"><div class="in" data-sheet="${h.id}"><p style="color:var(--mut)">${T('loading')}</p></div></div></section>`;
     });
   }
   html+=veil('Catálogo completo','var(--gold)',30);
@@ -299,21 +352,21 @@ function build(){
 }
 
 function sheetHTML(h){
-  const tabs=[['bd','O que constrói'],['ab','Habilidades'],['lm','Lembranças e Aprimoramentos']];
-  const abs=h.ab.map(a=>`<div class="ab">${ic(a.ic,72)}<div><h4>${esc(a.n)}${a.en&&a.en!==a.n?`<small>${esc(a.en)}</small>`:''}${a.dc?'<span class="badge">Alterada no evento</span>':''}${a.inn?'<span class="badge g">Inata</span>':''}</h4><div class="desc">${a.d||''}</div>
-   <div class="kv">${a.cd&&a.cd!=='None'?`<span>Recarga <b>${esc(a.cd)}</b></span>`:''}${a.mc&&a.mc!=='None'?`<span>Mana <b>${esc(a.mc)}</b></span>`:''}${a.dmg?`<span>Dano <b>${({MAGICAL:'mágico',PHYSICAL:'físico',PURE:'puro'})[a.dmg]||esc(a.dmg.toLowerCase())}</b></span>`:''}${a.st.map(s=>`<span class="${s.dc?'dc':''}">${esc(s.l)} <b>${esc(s.v)}</b></span>`).join('')}</div>
+  const tabs=[['bd',T('tBuild')],['ab',T('tAb')],['lm',T('tLm')]];
+  const abs=h.ab.map(a=>`<div class="ab">${ic(a.ic,72)}<div><h4>${esc(a.n)}${a.en&&a.en!==a.n?`<small>${esc(a.en)}</small>`:''}${a.dc?`<span class="badge">${T('changed')}</span>`:''}${a.inn?`<span class="badge g">${T('innate')}</span>`:''}</h4><div class="desc">${a.d||''}</div>
+   <div class="kv">${a.cd&&a.cd!=='None'?`<span>${T('cd')} <b>${esc(a.cd)}</b></span>`:''}${a.mc&&a.mc!=='None'?`<span>${T('mana')} <b>${esc(a.mc)}</b></span>`:''}${a.dmg?`<span>${T('dmgT')} <b>${['MAGICAL','PHYSICAL','PURE'].includes(a.dmg)?T(a.dmg):esc(a.dmg.toLowerCase())}</b></span>`:''}${a.st.map(s=>`<span class="${s.dc?'dc':''}">${esc(s.l)} <b>${esc(s.v)}</b></span>`).join('')}</div>
    ${a.sc?`<div class="aghs"><b>Aghanim's Scepter:</b> ${a.sc}</div>`:''}${a.sh?`<div class="aghs" style="border-color:var(--agi)"><b>Aghanim's Shard:</b> ${a.sh}</div>`:''}${a.note?`<div class="note">${esc(a.note)}</div>`:''}</div></div>`).join('');
-  const tal=h.tal.length?`<div class="sect">Talentos</div><div class="tal">${h.tal.map(t=>`<div>${esc(t.replace(/\?/g,'—'))}</div>`).join('')}</div>`:'';
-  const ants=h.ant.filter(id=>IT[id]).map(id=>{const it=IT[id];const v=it.r&&it.r.v&&it.r.v[0]||[];return `<button class="ant" data-item="${id}">${iic(id,66)}<span><b>${esc(it.n)}</b><span class="gold">${g(it.cost)} de ouro</span><span class="rc">${v.map(c=>iic(c,30)).join('<span>+</span>')}${it.r&&it.r.cost?`<span>+ receita ${g(it.r.cost)}</span>`:''}</span></span></button>`}).join('');
-  const its=h.items.filter(id=>IT[id]).sort((x,y)=>(IT[x].cost||0)-(IT[y].cost||0)).map(id=>`<button data-item="${id}" title="${esc(IT[id].n)} · ${g(IT[id].cost)}" aria-label="${esc(IT[id].n)}">${iic(id,52)}</button>`).join('');
+  const tal=h.tal.length?`<div class="sect">${T('talents')}</div><div class="tal">${h.tal.map(t=>`<div>${esc(t.replace(/\?/g,'—'))}</div>`).join('')}</div>`:'';
+  const ants=h.ant.filter(id=>IT[id]).map(id=>{const it=IT[id];const v=it.r&&it.r.v&&it.r.v[0]||[];return `<button class="ant" data-item="${id}">${iic(id,66)}<span><b>${esc(it.n)}</b><span class="gold">${g(it.cost)} ${T('gold')}</span><span class="rc">${v.map(c=>iic(c,30)).join('<span>+</span>')}${it.r&&it.r.cost?`<span>+ ${T('recipe')} ${g(it.r.cost)}</span>`:''}</span></span></button>`}).join('');
+  const its=h.items.filter(id=>IT[id]).sort((x,y)=>(IT[x].cost||0)-(IT[y].cost||0)).map(id=>`<button data-item="${id}" aria-label="${esc(IT[id].n)}">${iic(id,52)}</button>`).join('');
   const groups={};h.aff.forEach(x=>(groups[x.t+'|'+x.p]=groups[x.t+'|'+x.p]||[]).push(x));
   const abIc=Object.fromEntries(h.ab.map(a=>[a.n,a.ic]));
-  const augs=Object.entries(groups).map(([k,xs])=>{const [t,p]=k.split('|');return `<div class="augc"><h5>${ic(abIc[t],30)}${esc(t)}${p!=='Ability'?`<span class="badge g">${esc(POOL[p]||p)}</span>`:''}</h5>${xs.flatMap(x=>x.s).map(s=>`<div class="augr"><span>${esc(s.l)}${s.neg?' (penalidade)':''}</span><span class="tiers">${['common','uncommon','rare','legendary'].map((r,i)=>s.t&&s.t[r]!=null?`<i class="t${i+1}">${s.t[r]>0&&!s.neg?'+':''}${s.t[r]}${s.pct?'%':''}</i>`:'').join('')}</span></div>`).join('')}</div>`}).join('');
-  const sous=h.sou.map(s=>`<div class="sou">${ic(s.ic,64)}<div><h5>${esc(s.n)}</h5><div class="meta">${s.k==='core'?'Principal':'Flexível'} · <span class="gold">${g(s.cost)} de ouro</span>${s.na?` · ${s.na} aprimoramento${s.na>1?'s':''} possíve${s.na>1?'is':'l'}`:''}</div><div class="desc" style="font-size:15px">${s.d}</div></div></div>`).join('');
+  const augs=Object.entries(groups).map(([k,xs])=>{const [t,p]=k.split('|');return `<div class="augc"><h5>${ic(abIc[t],30)}${esc(t)}${p!=='Ability'?`<span class="badge g">${esc(POOL[p]||p)}</span>`:''}</h5>${xs.flatMap(x=>x.s).map(s=>`<div class="augr"><span>${esc(s.l)}${s.neg?' ('+T('penalty')+')':''}</span><span class="tiers">${['common','uncommon','rare','legendary'].map((r,i)=>s.t&&s.t[r]!=null?`<i class="t${i+1}">${s.t[r]>0&&!s.neg?'+':''}${s.t[r]}${s.pct?'%':''}</i>`:'').join('')}</span></div>`).join('')}</div>`}).join('');
+  const sous=h.sou.map(s=>`<div class="sou">${ic(s.ic,64)}<div><h5>${esc(s.n)}</h5><div class="meta">${s.k==='core'?T('coreOne'):T('flexOne')} · <span class="gold">${g(s.cost)} ${T('gold')}</span>${s.na?' · '+T('augPoss',s.na):''}</div><div class="desc" style="font-size:15px">${s.d}</div></div></div>`).join('');
   return `<div class="tabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-p="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
   <div class="pane" data-pane="ab" hidden>${abs}${tal}</div>
-  <div class="pane" data-pane="bd"><div class="sect">Antiguidades <small>${h.ant.length} no pool</small></div><div class="antg">${ants}</div><div class="sect">Itens da loja <small>${h.items.length} no pool, do mais barato ao mais caro</small></div><div class="igrid">${its}</div></div>
-  <div class="pane" data-pane="lm" hidden><div class="sect">Lembranças <small>${h.sou.filter(s=>s.k==='core').length} principais, ${h.sou.filter(s=>s.k!=='core').length} flexíveis</small></div><div class="aug" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))">${sous}</div><div class="sect">Aprimoramentos <small>${h.aff.length} possíveis, valor por raridade</small></div><div class="legend"><span><i class="t1"></i>Comum</span><span><i class="t2"></i>Incomum</span><span><i class="t3"></i>Rara</span><span><i class="t4"></i>Lendária</span></div><div class="aug">${augs}</div></div>`;
+  <div class="pane" data-pane="bd"><div class="sect">${T('antH')} <small>${h.ant.length} ${T('inPool')}</small></div><div class="antg">${ants}</div><div class="sect">${T('shop')} <small>${h.items.length} ${T('inPool')}, ${T('cheap')}</small></div><div class="igrid">${its}</div></div>
+  <div class="pane" data-pane="lm" hidden><div class="sect">${T('souH')} <small>${h.sou.filter(s=>s.k==='core').length} ${T('core')}, ${h.sou.filter(s=>s.k!=='core').length} ${T('flex')}</small></div><div class="aug" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))">${sous}</div><div class="sect">${T('augH')} <small>${h.aff.length} ${T('augSub')}</small></div><div class="legend"><span><i class="t1"></i>${T('t1')}</span><span><i class="t2"></i>${T('t2')}</span><span><i class="t3"></i>${T('t3')}</span><span><i class="t4"></i>${T('t4')}</span></div><div class="aug">${augs}</div></div>`;
 }
 function fillSheet(el){if(el.dataset.done)return;el.dataset.done=1;const h=HE.find(x=>x.id===el.dataset.sheet);el.innerHTML=sheetHTML(h)}
 
@@ -328,42 +381,39 @@ function fillAll(){document.querySelectorAll('[data-sheet]').forEach(fillSheet)}
 function go(id){const el=document.getElementById('h-'+id);if(!el)return;fillAll();window.scrollTo({top:el.offsetTop+(innerHeight*.15),behavior:RM?'auto':'smooth'})}
 
 function openItem(id){const it=IT[id];if(!it)return;const m=document.getElementById('modal');
-  const tree=(iid,d)=>{const x=IT[iid];if(!x)return '';const v=x.r&&x.r.v&&x.r.v[0]||[];return `<div class="row" style="padding-left:${d*22}px">${d?'<span style="color:var(--mut)">└</span>':''}<button data-item="${iid}">${iic(iid,40)}<b>${esc(x.n)}</b></button><span class="gold">${g(x.cost)}</span></div>`+v.map(c=>tree(c,d+1)).join('')+(x.r&&x.r.cost?`<div class="row" style="padding-left:${(d+1)*22}px;color:var(--mut)">└ Receita ${g(x.r.cost)}</div>`:'')};
-  const alt=it.r&&it.r.v&&it.r.v.length>1?`<p class="note">Também pode ser montado com: ${it.r.v.slice(1).map(v=>v.map(c=>esc(IT[c]?.n||c)).join(' + ')).join(' ou ')}</p>`:'';
+  const tree=(iid,d)=>{const x=IT[iid];if(!x)return '';const v=x.r&&x.r.v&&x.r.v[0]||[];return `<div class="row" style="padding-left:${d*22}px">${d?'<span style="color:var(--mut)">└</span>':''}<button data-item="${iid}">${iic(iid,40)}<b>${esc(x.n)}</b></button><span class="gold">${g(x.cost)}</span></div>`+v.map(c=>tree(c,d+1)).join('')+(x.r&&x.r.cost?`<div class="row" style="padding-left:${(d+1)*22}px;color:var(--mut)">└ ${T('Recipe')} ${g(x.r.cost)}</div>`:'')};
+  const alt=it.r&&it.r.v&&it.r.v.length>1?`<p class="note">${T('alsoWith')} ${it.r.v.slice(1).map(v=>v.map(c=>esc(IT[c]?.n||c)).join(' + ')).join(' '+T('or')+' ')}</p>`:'';
   const users=HE.filter(h=>h.ant.includes(id)||h.items.includes(id));
   const used=(it.used||[]).filter(u=>IT[u]);
-  document.getElementById('mbox').innerHTML=`<div class="hd">${iic(id,88)}<div><h3>${esc(it.n)}</h3><div class="meta" style="color:var(--mut)">${esc(it.en)} · ${({antique:'Antiguidade',normal:'Item comum',special:'Especial'})[it.c]} · <span class="gold">${g(it.cost)} de ouro</span></div></div></div>
-  <div class="desc">${it.d||''}</div>${it.r?`<h4 class="cond" style="font-size:20px;margin-top:16px">Receita</h4><div class="tree">${tree(id,0)}</div>${alt}`:''}
-  ${used.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">Entra em</h4><div class="igrid">${used.map(u=>`<button data-item="${u}" title="${esc(IT[u].n)}">${iic(u,52)}</button>`).join('')}</div>`:''}
-  ${users.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${users.length} heróis podem ter</h4><div class="hl">${users.map(h=>`<a href="#h-${h.id}" style="--c:${AT[h.a][2]}">${esc(h.n)}</a>`).join('')}</div>`:''}
-  <p style="text-align:right;margin:18px 0 0"><button class="x" onclick="document.getElementById('modal').classList.remove('on')" style="background:#241819;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer">Fechar</button></p>`;
+  document.getElementById('mbox').innerHTML=`<div class="hd">${iic(id,88)}<div><h3>${esc(it.n)}</h3><div class="meta" style="color:var(--mut)">${it.en!==it.n?esc(it.en)+' · ':''}${T(it.c)} · <span class="gold">${g(it.cost)} ${T('gold')}</span></div></div></div>
+  <div class="desc">${it.d||''}</div>${it.r?`<h4 class="cond" style="font-size:20px;margin-top:16px">${T('Recipe')}</h4><div class="tree">${tree(id,0)}</div>${alt}`:''}
+  ${used.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${T('buildsInto')}</h4><div class="igrid">${used.map(u=>`<button data-item="${u}" aria-label="${esc(IT[u].n)}">${iic(u,52)}</button>`).join('')}</div>`:''}
+  ${users.length?`<h4 class="cond" style="font-size:20px;margin-top:16px">${users.length} ${T('canHave')}</h4><div class="hl">${users.map(h=>`<a href="#h-${h.id}" style="--c:${AT[h.a][2]}">${esc(h.n)}</a>`).join('')}</div>`:''}
+  <p style="text-align:right;margin:18px 0 0"><button class="x" onclick="document.getElementById('modal').classList.remove('on')" style="background:#241819;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer">${T('close')}</button></p>`;
   m.classList.add('on')}
 function closeAll(){document.getElementById('modal').classList.remove('on');document.getElementById('drawer').classList.remove('on')}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 function buildDrawer(){
   const c=document.getElementById('dcols');
-  const render=q=>{c.innerHTML=AORD.map(a=>{const hs=HE.filter(h=>h.a===a&&(!q||norm(h.n+' '+h.ab.map(x=>x.n+' '+x.en).join(' ')+' '+h.ant.map(i=>IT[i]?.n).join(' ')+' '+h.sou.map(s=>s.n).join(' ')).includes(q)));return `<div style="--c:${AT[a][2]}"><h3>${esc(AT[a][0])} <small style="font:500 14px Barlow;color:var(--mut)">${hs.length}</small></h3>${hs.map(h=>`<a href="#h-${h.id}">${ic(h.ic,72,40)}${esc(h.n)}</a>`).join('')||'<p style="color:var(--mut)">Nenhum</p>'}</div>`}).join('')};
+  const render=buildDrawer.r=q=>{c.innerHTML=AORD.map(a=>{const hs=HE.filter(h=>h.a===a&&(!q||norm(h.n+' '+h.ab.map(x=>x.n+' '+x.en).join(' ')+' '+h.ant.map(i=>IT[i]?.n).join(' ')+' '+h.sou.map(s=>s.n).join(' ')).includes(q)));return `<div style="--c:${AT[a][2]}"><h3>${esc(AT[a][0])} <small style="font:500 14px Barlow;color:var(--mut)">${hs.length}</small></h3>${hs.map(h=>`<a href="#h-${h.id}">${ic(h.ic,72,40)}${esc(h.n)}</a>`).join('')||`<p style="color:var(--mut)">${T('none')}</p>`}</div>`}).join('')};
   const ds=document.getElementById('dscroll');
   const grp=a=>`<div class="dgrp" style="--c:${AT[a][2]}" title="${AT[a][0]}">${HE.filter(h=>h.a===a).map(h=>`<button class="dh" data-go="${h.id}" data-n="${esc(h.n)}" aria-label="${esc(h.n)}" style="--c:${AT[a][2]}">${ic(h.ic,56,31)}</button>`).join('')}</div>`;
   ds.innerHTML=`<div class="dline">${grp('str')}${grp('agi')}</div><div class="dline">${grp('int')}${grp('uni')}</div>`;
+  const dq=document.getElementById('dq');render(norm(dq.value.trim()));
+  document.getElementById('dsearch').setAttribute('aria-label',T('search'));
+  if(buildDrawer.w)return;buildDrawer.w=1;
   ds.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-  document.getElementById('dsearch').onclick=()=>document.getElementById('openD').click();
-  const setMode=c=>{document.body.classList.toggle('compact',c);try{localStorage.setItem('mm-compact',c?'1':'0')}catch(e){}};
-  try{setMode(localStorage.getItem('mm-compact')==='1')}catch(e){}
-  document.getElementById('mode').onclick=()=>setMode(!document.body.classList.contains('compact'));document.getElementById('dmode').onclick=()=>setMode(true);
-  render('');document.getElementById('dq').addEventListener('input',e=>render(norm(e.target.value.trim())));
-  document.getElementById('openD').onclick=()=>{document.getElementById('drawer').classList.add('on');setTimeout(()=>document.getElementById('dq').focus(),50)};
+  document.getElementById('dsearch').onclick=()=>{document.getElementById('drawer').classList.add('on');setTimeout(()=>dq.focus(),50)};
+  dq.addEventListener('input',e=>buildDrawer.r(norm(e.target.value.trim())));
   document.getElementById('closeD').onclick=closeAll;
-  const step=d=>{const i=HE.findIndex(h=>h.id===curId);const n=HE[Math.max(0,Math.min(HE.length-1,(i<0?(d>0?-1:HE.length):i)+d))];go(n.id)};
-  document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
 }
 function buildCatalog(){
   const grid=document.getElementById('cgrid');let f='all';
   const all=Object.entries(IT).sort((a,b)=>(a[1].c===b[1].c?0:a[1].c==='antique'?-1:b[1].c==='antique'?1:0)||(a[1].cost||0)-(b[1].cost||0));
-  const render=()=>{const q=norm(document.getElementById('cq').value.trim());const l=all.filter(([id,x])=>(f==='all'||x.c===f)&&(!q||norm(x.n+' '+x.en).includes(q)));grid.innerHTML=l.map(([id,x])=>`<button class="ci" data-item="${id}">${iic(id,52)}<span><b>${esc(x.n)}</b><span>${x.cost?g(x.cost)+' de ouro':'—'}${x.c==='antique'?' · antiguidade':''}</span></span></button>`).join('')||'<p>Nada encontrado.</p>'};
-  render();document.getElementById('cq').addEventListener('input',render);
-  document.getElementById('fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('#fbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+  const render=()=>{f=document.querySelector('#fbar [aria-pressed=true]').dataset.f;const q=norm(document.getElementById('cq').value.trim());const l=all.filter(([id,x])=>(f==='all'||x.c===f)&&(!q||norm(x.n+' '+x.en).includes(q)));grid.innerHTML=l.map(([id,x])=>`<button class="ci" data-item="${id}">${iic(id,52)}<span><b>${esc(x.n)}</b><span>${x.cost?g(x.cost)+' '+T('gold'):'—'}${x.c==='antique'?' · '+T('antOne'):''}</span></span></button>`).join('')||`<p>${T('nothing')}</p>`};
+  f=document.querySelector('#fbar [aria-pressed=true]').dataset.f;buildCatalog.r=render;render();if(buildCatalog.w)return;buildCatalog.w=1;document.getElementById('cq').addEventListener('input',()=>buildCatalog.r());
+  document.getElementById('fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;document.querySelectorAll('#fbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));buildCatalog.r()});
 }
 
 
@@ -443,13 +493,27 @@ function tabFX(id,btn,pane,box){const f=FX[id]||['spark',['#f2b330','#fff','#c81
  box.animate([{boxShadow:`0 0 0 2px ${f[1][0]},0 0 60px ${f[1][0]}`},{boxShadow:'0 -30px 80px rgba(0,0,0,.6)'}],{duration:800,easing:'ease-out'})}
 
 let curId=null;
+
+// ===== tooltip de itens =====
+{const tip=document.getElementById('tip');let curEl=null;
+ const fx=d=>{if(!d)return '';const parts=d.split(/(?=<b>)/);const eff=parts.filter(p=>/^<b>/.test(p));return (eff.length?eff.join(''):d)};
+ const pos=(x,y)=>{const w=tip.offsetWidth,h=tip.offsetHeight;let L=x-w/2,Tp=y-h-16;if(L+w>innerWidth-8)L=innerWidth-8-w;if(L<8)L=8;if(Tp<8)Tp=y+20;if(Tp+h>innerHeight-8)Tp=Math.max(8,innerHeight-8-h);tip.style.left=L+'px';tip.style.top=Tp+'px'};
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-item]');if(!el||el===curEl)return;curEl=el;const it=IT[el.dataset.item];if(!it){tip.classList.remove('on');return}
+  const d=fx(it.d);tip.innerHTML=`<div class="th">${iic(el.dataset.item,44)}<div><b>${esc(it.n)}</b><small>${it.cost?g(it.cost)+' '+T('gold'):''}</small></div></div><div class="td">${d||`<span class="none">${esc(T('noEffect'))}</span>`}</div>`;tip.classList.add('on');pos(e.clientX,e.clientY)});
+ document.addEventListener('pointermove',e=>{if(curEl)pos(e.clientX,e.clientY)},{passive:true});
+ document.addEventListener('pointerout',e=>{if(!curEl)return;const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-item]');if(to===curEl)return;curEl=null;tip.classList.remove('on')});
+ addEventListener('scroll',()=>{if(curEl){curEl=null;tip.classList.remove('on')}},{passive:true});
+ document.addEventListener('click',()=>{curEl=null;tip.classList.remove('on')},true);}
+
+let OB=null;const VIS=new Set();
 function setupScroll(){
+  if(OB){OB.disconnect();VIS.clear()}
   const ib=document.getElementById('ibg'),it=document.getElementById('ititle'),im=document.getElementById('imask'),io=document.getElementById('iover'),ih=document.getElementById('ihint'),intro=document.getElementById('intro');
   const chaps=[...document.querySelectorAll('.chap')],heroes=[...document.querySelectorAll('.hero')],veils=[...document.querySelectorAll('.veil')];
-  const vis=new Set();
-  const ob=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);if(e.isIntersecting&&e.target.classList.contains('hero')){fillSheet(e.target.querySelector('[data-sheet]'));const v=e.target.querySelector('video[data-src]');if(v&&!v.dataset.ld){v.dataset.ld=1;fetch(v.dataset.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(b);v.preload='auto'}).catch(()=>{})}}}),{rootMargin:'60% 0px'});
+  const vis=VIS;
+  const ob=OB=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);if(e.isIntersecting&&e.target.classList.contains('hero')){fillSheet(e.target.querySelector('[data-sheet]'));const v=e.target.querySelector('video[data-src]');if(v&&!v.dataset.ld){v.dataset.ld=1;fetch(v.dataset.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(b);v.preload='auto'}).catch(()=>{})}}}),{rootMargin:'60% 0px'});
   chaps.concat(heroes,veils).forEach(s=>ob.observe(s));
-  const cur=document.getElementById('cur'),prog=document.getElementById('prog');
+  const prog=document.getElementById('prog');
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
   let tick=false;
   function frame(){tick=false;const vh=innerHeight,y=scrollY;
@@ -463,12 +527,14 @@ function setupScroll(){
       const q=clamp(-r.top/(s.offsetHeight-vh));
       if(s.classList.contains('chap')){s.classList.toggle('on',r.top<vh*.4);if(!RM){s.querySelector('.bgimg').style.transform=`scale(${1+q*.12}) translateY(${q*-3}%)`;const h2=s.querySelector('h2');h2.style.transform=`translateX(${(1-clamp((vh-r.top)/vh))*-12}vw) scale(${1+q*.08})`;h2.style.opacity=1-clamp((q-.75)/.25)}}
       else{const enter=clamp((vh-r.top)/vh);const st=s.querySelector('.stage');
-        if(!RM){st.querySelector('.render').style.transform=`translateX(${(1-enter)*30}vw) scale(${.86+enter*.14+q*.08})`;st.querySelector('.big').style.transform=`translateX(${(1-enter)*20-q*25}vw)`;st.querySelector('.name').style.transform=`translateY(${(1-enter)*60-q*80}px)`}
+        if(!RM){st.querySelector('.render').style.transform=`translateX(${(1-enter)*30}vw) scale(${.86+enter*.14+q*.08})`;st.querySelector('.big').style.transform=`translateX(${(1-enter)*14-Math.max(0,q-.3)/.7*45}vw)`;st.querySelector('.name').style.transform=`translateY(${(1-enter)*60-q*80}px)`}
         const rv=st.querySelector('.render');rv.style.opacity=enter;if(rv.tagName==='VIDEO'&&rv.duration&&!rv.seeking){const t=((enter*.35+q*.65)*rv.duration*1.6)%rv.duration;if(RM){}else if(Math.abs(rv.currentTime-t)>.03)rv.currentTime=t}const nm=st.querySelector('.name'),shTop=s.querySelector('.sheet .in').getBoundingClientRect().top,nb=nm.offsetTop+nm.offsetHeight;nm.style.opacity=clamp(enter*1.4-.2)*clamp((shTop-nb)/160);
         if(r.top<vh*.5&&r.bottom>vh*.5)setCur(s.dataset.id)}}
     if(y<intro.offsetHeight-vh)setCur(null)}
-  function setCur(id){if(id===curId)return;curId=id;const h=HE.find(x=>x.id===id);document.getElementById('dname').textContent=h?h.n:'Escolha um herói';document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}});cur.innerHTML=h?`${ic(h.ic,52,29)}<span class="t">${esc(h.n)}</span>`:'<span class="t">Escolha um herói</span>'}
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+  function setCur(id){if(id===curId)return;curId=id;const h=HE.find(x=>x.id===id);document.getElementById('dname').textContent=h?h.n:T('pick');document.querySelectorAll('.dh').forEach(b=>{const on=b.dataset.go===id;b.classList.toggle('on',on);if(on){const p=b.closest('.dscroll');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+28,behavior:'smooth'})}})}
+  setupScroll.f=frame;frame();
+  if(setupScroll.w)return;setupScroll.w=1;
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>setupScroll.f())}},{passive:true});addEventListener('resize',()=>setupScroll.f());
   if(location.hash.startsWith('#h-'))setTimeout(()=>go(location.hash.slice(3)),300);
 }
 }

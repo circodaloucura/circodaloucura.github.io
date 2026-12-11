@@ -1,6 +1,6 @@
 # Circo da Loucura: heróis e builds
 
-Guia interativo em português do modo **Midway of Madness (Circo da Loucura)** do Dota 2, evento Dark Carnival, Ato 2.
+Guia interativo em português, inglês e espanhol do modo **Midway of Madness (Circo da Loucura)** do Dota 2, evento Dark Carnival, Ato 2.
 
 A página funciona como um trailer em rolagem. A abertura se transforma enquanto você desce, cada atributo tem um capítulo próprio e cada herói entra em tela cheia com o render animado oficial, que se mexe conforme a rolagem.
 
@@ -13,10 +13,12 @@ A página funciona como um trailer em rolagem. A abertura se transforma enquanto
 - **Catálogo** com os 199 itens do modo, com busca e filtros.
 - **Menu inferior** com todos os heróis visíveis, ou uma versão compacta com busca.
 - **Efeito de troca de aba** próprio para cada herói.
+- **Três idiomas:** português (Brasil), inglês e espanhol, com os textos do jogo em cada idioma.
+- **Descrição do efeito ao passar o mouse** em qualquer item.
 
 ## Como usar
 
-Abra a página publicada pelo GitHub Pages. Para rodar no seu computador, sirva a pasta com qualquer servidor estático. Abrir o `index.html` direto pelo arquivo não funciona, porque a página carrega o `data.json`. Por exemplo:
+Abra a página publicada pelo GitHub Pages. Para rodar no seu computador, sirva a pasta com qualquer servidor estático. Abrir o `index.html` direto pelo arquivo não funciona, porque a página carrega os arquivos `data.*.json`. Por exemplo:
 
 ```bash
 python3 -m http.server 8000
@@ -29,10 +31,10 @@ Depois abra `http://localhost:8000`.
 | Caminho | Conteúdo |
 |---|---|
 | `index.html` | A página inteira (HTML, CSS e JS) |
-| `data.json` | Heróis, habilidades, itens, Lembranças e Aprimoramentos em português |
+| `data.pt.json`, `data.en.json`, `data.es.json` | Heróis, habilidades, itens, Lembranças e Aprimoramentos em cada idioma |
 | `sp_*.webp` | Sprites com os ícones de habilidades, itens, Lembranças e heróis |
 | `r/` | Renders estáticos dos heróis |
-| `v/` | Renders animados (WebM VP9 com transparência) |
+| `v/` | Renders animados oficiais em 1080p (WebM VP9 com transparência) |
 | `bg/` | Cenários de fundo de cada capítulo |
 | `fx/` | Texturas de fumaça das transições |
 | `tools/` | Scripts Python que geraram o `data.json` e os sprites |
